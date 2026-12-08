@@ -724,7 +724,7 @@ RT.assetPreview=function(id,cb){ var key='a|'+id; if(pvCache[key]) return cb(pvC
  RT.loadAsset(id,function(w){ if(!w) return cb(''); try{ var c=cloneObj(w); if(ASSETS[id]&&ASSETS[id].th) poseChar(c); cb(pvCache[key]=renderPreview(c)); }catch(e){ cb(''); } }); };
 
 function World(el,sc,o){
- var T=window.THREE, self=this, edit=o.mode==='edit', S=RS[o.lang]||RS.he;
+ var T=window.THREE, self=this, edit=o.mode==='edit', S=RS[o.lang]||RS.en;
  var r=new T.WebGLRenderer({antialias:true});
  r.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
  r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.0; r.outputEncoding=T.sRGBEncoding;
@@ -1026,7 +1026,7 @@ function findAPI(ver){
 /* ---------- Player: story > scenes > slides > layers ---------- */
 RT.mount=function(root,P,opts){
  opts=opts||{}; injectCSS(); RT.setAssets(P.assets);
- var lang=(P.settings||{}).lang==='en'?'en':'he', S=RS[lang];
+ var lang=(P.settings||{}).lang==='he'?'he':'en', S=RS[lang];
  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
  root.innerHTML='<div class="frt"><div class="frt-world"></div><div class="frt-scroll"><div class="frt-stage"><div class="frt-layer"></div></div><div class="frt-spacer"></div></div><div class="frt-ui"><div class="frt-hud"></div><div class="frt-modal"><div class="frt-card"></div></div><div class="frt-dlg"></div><div class="frt-toasts"></div></div><div class="frt-touch"></div></div>';
  var frt=root.firstChild, worldEl=frt.children[0], scroller=frt.children[1], stage=scroller.children[0], spacer=scroller.children[1], uiEl=frt.children[2], touchEl=frt.children[3], layer=stage.children[0], hud=uiEl.children[0], modal=uiEl.children[1], card=modal.firstChild, dlgEl=uiEl.children[2], toasts=uiEl.children[3], dlg=null, typeT=0, prevIdx=-1, rotOn=false;
@@ -1235,42 +1235,7 @@ RT.LIBURL={"barrel": "/_blob/57515a85788f6c92bc9098664067c0cf", "bench": "/_blob
 const KEY='forge.project.v2', OLDKEY='forge.project.v1', LKEY='forge.lang', THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 
 /* ---------- i18n ---------- */
-const T={he:{
-brand:'סטודיו ללומדות',i_StartDialog:'פתח דיאלוג',a_StartDialog:'פתח את הדיאלוג של {0}',e_OnDialogEnd:'סיום הדיאלוג',w_OnDialogEnd:'כשהדיאלוג עם {0} מסתיים',addDlg:'+ צרף דיאלוג',dlgH:'דיאלוג',dlgSub:'שאלות ותשובות שמזינות את הניקוד',dStep:'שלב {0}',dSpeaker:'מי מדבר',dText:'מה הדמות אומרת',dChoice:'תשובה {0}',dPts:'נקודות',dThen:'אחר כך',dNext:'לשלב הבא',dEnd:'סיום הדיאלוג',dCorrect:'זו התשובה הנכונה',dFb:'משוב אחרי הבחירה',dAddChoice:'+ תשובה',dAddStep:'+ שלב',rmDlg:'הסר דיאלוג',dlgNote:'שלב בלי תשובות מציג כפתור המשך. בחירה נכונה מפעילה את האירוע תשובה נכונה, והנקודות נוספות לניקוד. בזמן ריצה אפשר לבחור גם עם המקשים 1 עד 9.',libNet:'חפצים מהרשת',libBasic:'בסיסי, נבנה בקוד',libCredit:'מודלים מאת Kenney, Sara Vieira ו־Creativetrio, כולם ברישיון CC0 לשימוש חופשי.',libCredit1:'מודל מהספרייה מאת {0}, ברישיון CC0.',lc_male:'איש בחליפה','lc_survivor-male':'עובד','lc_survivor-female':'עובדת','lc_skater-male':'צעיר','lc_skater-female':'צעירה','lm_sci-fi-crate':'ארגז מתכת',lm_chest:'ארגז עץ',lm_barrel:'חבית עץ','lm_delivery-truck':'רכב משלוחים',lm_van:'ואן',lm_truck:'משאית',lm_shovel:'את חפירה',lm_bench:'ספסל',lm_plant:'עציץ גדול','lm_low-poly-tree':'עץ','lm_tree-small':'עץ קטן',lm_can:'פחית שימורים','lm_soda-can':'פחית שתייה',lm_bottle:'בקבוק',lm_cup:'כוס','lm_k-wall-high':'קיר גבוה','lm_k-wall-low':'קיר נמוך','lm_k-platform':'במה','lm_k-flag':'דגל','lm_k-coin':'מטבע','lm_house-3':'בית','lm_library-large':'בניין ספרייה','lm_k-building-small-a':'בניין','lm_k-building-garage':'מוסך','lm_k-pavement-fountain':'מזרקה','lm_k-road-straight-lightposts':'כביש עם תאורה','lm_k-grass-trees-tall':'חלקת עצים',s_lib:'ספרייה',k_cone:'חרוט',k_pyramid:'פירמידה',k_ramp:'רמפה',k_stairs:'מדרגות',k_model:'מודל תלת־ממד',pr_forklift:'מלגזה',pr_ladder:'סולם',pr_toolbox:'ארגז כלים',pr_bin:'פח',pr_firstaid:'עזרה ראשונה',pr_locker:'לוקר',pr_barrier:'מחסום',pr_lamp:'עמוד תאורה',pr_monitor:'מסך',pr_sofa:'ספה',skyH:'שמיים',wallsH:'קירות היקף',wallsOn:'קירות סביב העולם',sky_day:'יום',sky_sunset:'שקיעה',sky_overcast:'מעונן',sky_night:'לילה',sky_indoor:'פנים מבנה',sky_custom:'צבע אחיד',rampNote:'השחקן יכול לעלות עליהן. הן עולות לכיוון Z החיובי של האובייקט, סובב כדי לכוון.',libH:'ספריית תלת־ממד',libNeedWorld:'בחר שקופית 3D כדי להוסיף פריטים לעולם.',libShapes:'צורות',libProps:'חפצים',libChars:'דמויות',libMine:'המודלים שלי',upload:'+ העלה מודל',dropHint:'או גרור קובץ לכאן',uploadNote:'GLB מומלץ. אפשר גם GLTF עם קבצים מוטמעים או OBJ. עד 4MB למודל, כי המודל נשמר בתוך הפרויקט ונארז בייצוא.',noAssets:'עוד לא העלית מודלים.',libFree:'מודלים חינמיים להורדה',libModel:'רוצה למדל בעצמך?',tooBig:'הקובץ גדול מ־4MB. הקטן אותו (פחות פוליגונים או טקסטורות קטנות) ונסה שוב.',badModel:'לא הצלחתי לקרוא את הקובץ. נסה GLB.',uploaded:'המודל נוסף לספרייה',src_poly:'אלפי מודלים low-poly, רובם ברישיון CC0',src_kenney:'חבילות מודלים ברישיון CC0 לשימוש חופשי',src_quat:'דמויות, סביבות וחפצים ברישיון CC0',src_sketch:'מודלים להורדה. בדוק את הרישיון של כל מודל לפני שימוש',src_blender:'תוכנת מידול חינמית. ייצוא: File › Export › glTF 2.0 (.glb)',k_prop:'חפץ',texH:'טקסטורה',charH:'דמות',propH:'חפץ',skin:'גוון עור',accentF:'צבע אפוד / עניבה',shirtF:'צבע חולצה',scaleF:'קנה מידה',floorTex:'טקסטורת רצפה',mainColor:'צבע',tx_dev:'רשת פיתוח',tx_concrete:'בטון',tx_wood:'עץ',tx_metal:'מתכת',tx_brick:'לבנים',tx_tiles:'אריחים',tx_grass:'דשא',tx_asphalt:'אספלט',tx_stripes:'פסי אזהרה',tx_plain:'חלק',ch_worker:'עובד שטח',ch_office:'עובד משרד',ch_guide:'מדריך',pr_crate:'ארגז',pr_pallet:'משטח',pr_barrel:'חבית',pr_cone:'קונוס',pr_shelf:'מדף אחסון',pr_table:'שולחן',pr_chair:'כיסא',pr_extinguisher:'מטף',pr_door:'דלת',pr_plant:'עציץ',pr_sign:'שלט אזהרה',b_nodes:'מפת צמתים',allScenes:'כל הקורס',fitB:'התאם לחלון',layoutB:'סידור אוטומטי',zoomIn:'הגדל',zoomOut:'הקטן',ghint:'גרירה מזיזה, גלגלת לזום, לחיצה כפולה פותחת שקופית לעריכה, גרור נקודה אדומה לשקופית אחרת כדי לחבר, לחיצה על תווית חץ פותחת את הטריגר',startB:'התחלה',completeB:'מסיים קורס',noExit:'אין יציאה',visStart:'גלויה בהתחלה',opensOn:'נפתחת ב{0}',objs:'{0} אובייקטים',linked:'נוסף כפתור המשך בשכבה {0}',prevS:'שקופית קודמת',nextS:'שקופית הבאה',editB:'עריכה',r_home:'בית',r_insert:'הוספה',r_anim:'אנימציות',r_trig:'טריגרים',r_view:'תצוגה',
-g_slides:'שקופיות',g_edit:'עריכה',g_history:'היסטוריה',g_preview:'תצוגה מקדימה',g_objects:'אובייקטים',g_world:'עולם תלת־ממד',g_mods:'רכיבים ממודים',g_entrance:'אנימציית כניסה',g_timing:'תזמון',g_trig:'טריגרים',g_data:'נתונים',g_views:'תצוגות',g_lang:'שפת ממשק',g_project:'פרויקט',
-b_newSlide:'שקופית',b_new3d:'שקופית 3D',b_newScene:'סצנה',b_newLayer:'שכבה',b_dup:'שכפל',b_del:'מחק',b_undo:'בטל',b_redo:'בצע שוב',b_pvSlide:'שקופית זו',b_pvScene:'סצנה זו',b_pvAll:'כל הפרויקט',b_preview:'תצוגה מקדימה',b_play:'▶ תצוגה מקדימה',b_export:'ייצוא',b_install:'התקן כאפליקציה',b_open:'פתח באפליקציה',
-b_story:'מבט סיפור',b_slideView:'מבט שקופית',b_vars:'משתנים',b_settings:'הגדרות פרויקט',b_newTrig:'טריגר חדש',b_animPv:'נגן אנימציה',b_tl:'נגן טיימליין',
-f_ease:'האצה',f_delay:'השהיה',f_dur:'משך',f_loop:'לולאה',
-tree:'מבנה הקורס',search:'חיפוש בעץ…',base:'שכבת בסיס',screen:'שכבת מסך',worldNode:'עולם 3D',noMatch:'אין תוצאות',newLayerN:'שכבה {0}',newSceneN:'סצנה {0}',newSlideN:'שקופית {0}',new3dN:'עולם {0}',copy:'עותק',
-v_world:'עולם',v_layer:'שכבת מסך',map:'מבט על, X / Z, גרירה להזזה',view3d:'תצוגה 3D, גרירה לסיבוב, גלגלת לזום',wnote:'כאן יוצג העולם בזמן ריצה, השכבה הזו מונחת מעליו',editingLayer:'עורך שכבה: {0}',
-s_trig:'טריגרים',s_props:'מאפיינים',s_mods:'מודים',s_layers:'שכבות שקופית',addLayer:'שכבה חדשה',dupLayer:'שכפל שכבה',delLayer:'מחק שכבה',visStartT:'גלויה בתחילת השקופית',
-tl_hint:'גרור פס לשינוי השהיה, הקצה משנה משך, ● גלוי בהתחלה',tl_empty:'הוסף אובייקטים מהלשונית הוספה כדי לבנות טיימליין.',
-name:'שם',textF:'טקסט, {score} מציג משתנה',labelF:'תווית',maxF:'מקסימום',replaceImg:'החלף תמונה',posSize:'מיקום וגודל',px:'פיקסלים בבמה 960×540',wF:'רוחב',hF:'גובה',styleH:'עיצוב',colorF:'צבע טקסט',sizeF:'גודל',weightF:'משקל',w4:'רגיל',w5:'בינוני',w6:'חצי מודגש',w7:'מודגש',w8:'כבד',bgF:'רקע, צבע או גרדיאנט',bgColor:'צבע רקע',radiusF:'פינות',alignF:'יישור',aStart:'התחלה',aR:'ימין',aC:'מרכז',aL:'שמאל',shapeF:'צורה',rect:'מלבן',circle:'עיגול',shadowF:'צל',
-motion:'מושן',motionSub:'כניסה ולולאה',entrance:'כניסה',hiddenStart:'מוסתר בהתחלה (מופיע עם הצג)',tryAnim:'▶ נסה',question:'שאלה',qText:'נוסח השאלה',answers:'תשובות, שורה לכל אחת',correctF:'התשובה הנכונה',front:'קדימה',back:'אחורה',
-posH:'מיקום',posSub:'מטרים, Y הוא הגובה',yaw:'כיוון מבט (מעלות)',depth:'עומק',rot:'סיבוב (מעלות)',look:'מראה והתנהגות',useText:'טקסט ההנחיה (E)',solid:'אי אפשר לעבור דרכו',tex:'טקסטורת פיתוח',blocks:'חוסם מעבר',repeat:'מופעל בכל כניסה',addQuiz:'+ צרף שאלה',rmQuiz:'הסר שאלה',
-env:'סביבה',sky:'שמיים',floor:'רצפה',ground:'אור קרקע',worldSize:'גודל העולם (מטרים)',bgSlide:'רקע',bgAny:'צבע, תמונה או גרדיאנט',idF:'מזהה',moveUp:'הזז למעלה',moveDown:'הזז למטה',
-tip:'טיפ: בחר אובייקט בבמה, בעץ או בטיימליין. Delete מוחק, Ctrl+D משכפל, חיצים מזיזים, לחיצה כפולה בעץ משנה שם.',
-slideH:'שקופית',sceneH:'סצנה',layerH:'שכבה',modalF:'חוסמת את המשחק כשהיא גלויה',hideOthersF:'מסתירה שכבות אחרות כשהיא נפתחת',sceneNote:'מעבר לסצנה מתחיל בשקופית הראשונה שלה.',
-projH:'הגדרות פרויקט',courseTitle:'שם הלומדה',scoreH:'ציון',scoreSub:'נשלח ל־LMS כאחוז',pass:'ציון מעבר',maxS:'ציון מרבי',completeNote:'הפעולה סיים קורס בודקת את score מול ציון המעבר ומדווחת עבר או נכשל.',playerLang:'שפת התוכן והנגן',
-filesH:'קבצים',imp:'ייבא פרויקט',exp:'ייצא פרויקט',restartH:'התחלה מחדש',loadDemo:'טען את הדוגמה',blank:'פרויקט ריק',stats:'{0} סצנות, {1} שקופיות, {2} אובייקטים',
-varsH:'משתנים',varsSub:'שם וערך התחלתי',addVar:'+ משתנה',
-modsH:'מודים ורכיבים',modsP:'רכיב חדש נרשם עם TD.register, מקבל כפתור בלשונית הוספה, אירועים משלו לטריגרים, ונארז בכל ייצוא.',regComps:'רכיבים רשומים',projMods:'מודים בפרויקט',noMods:'עוד אין מודים. נסה את הטיימר למטה.',writeMod:'כתוב מוד',runMod:'הרץ והוסף לפרויקט',insert:'הוסף',remove:'הסר',modOk:'המוד נטען ונוסף ללשונית הוספה.',modBlocked:'התצוגה הזו לא מריצה קוד חי ({0}). המוד נשמר בפרויקט ויפעל בקובץ המיוצא.',
-apiNote:'render(el, o, ctx) מצייר, update(el, o, ctx) מתעדכן כשמשתנה משתנה, ctx.fire(o, "OnX") מפעיל טריגר, ctx.vars משתנים',
-slideTrig:'טריגרי שקופית',noTrig:'אין טריגרים. בחר אובייקט והוסף טריגר.',addTrig:'+ טריגר',f_action:'פעולה',f_on:'על',f_when:'מתי',f_val:'ערך',f_delayS:'השהיה (ש׳)',after:', אחרי {0} ש׳',choose:'בחר…',gameT:'הפרויקט',selfT:'האובייקט עצמו',doneB:'סיום',
-storyH:'מבט סיפור',nSlides:'{0} שקופיות',dbl:'לחיצה כפולה פותחת את השקופית',
-saved:'נשמר בדפדפן',notSaved:'לא נשמר מקומית, ייצא קובץ פרויקט',demoS:'פרויקט לדוגמה',loadedS:'נטען מהדפדפן',importedS:'הפרויקט יובא',badFile:'הקובץ אינו פרויקט Thunder Dome תקין',oneSlide:'חייבת להישאר שקופית אחת',baseLock:'אי אפשר למחוק את שכבת הבסיס',
-pvRestart:'הפעל מחדש',close:'סגור',
-exH:'ייצוא הלומדה',exP:'קובץ אחד שרץ בכל דפדפן, או חבילה שעולה ישר למערכת הלמידה ומדווחת ציון והשלמה.',exHtml:'קובץ html עצמאי. לאתר, לקישור או לשליחה.',exS12:'חבילת zip לרוב מערכות ה־LMS: ציון, עבר/נכשל.',exS04:'חבילת zip עם השלמה והצלחה בנפרד.',exJsonT:'קובץ פרויקט',exJson:'json לגיבוי, לשיתוף ולעריכה בהמשך.',exNote:'שקופיות תלת־ממד טוענות את three.js מ־cdnjs, לכן הלומד צריך חיבור לאינטרנט.',
-exPrep:'מכין את {0}…',exSaved:'נשמר: {0}',exCancel:'השמירה בוטלה.',exBusy:'חלון שמירה כבר פתוח. נסה שוב בעוד רגע.',exCopy:'ההורדה לא זמינה בתצוגה הזו. העתק את התוכן ושמור כקובץ {0}:',copyB:'העתק',copied:'הועתק',exZipNo:'הורדת zip לא זמינה בתצוגה הזו. פתח את הסטודיו בדפדפן או באפליקציית Claude.',exNoZip:'ספריית ה־zip לא נטענה.',exPack:'אורז חבילת SCORM {0}…',exFail:'האריזה נכשלה.',no3d:'מנוע התלת־ממד לא נטען. בדוק את החיבור ורענן.',
-k_text:'טקסט',k_button:'כפתור',k_shape:'צורה',k_quiz:'שאלה',k_image:'תמונה',k_meter:'מד ניקוד',k_box:'קובייה',k_cylinder:'גליל',k_sphere:'כדור',k_trigger:'אזור טריגר',k_pickup:'פריט איסוף',k_npc:'דמות',k_hazard:'מפגע',k_label:'שלט',k_spawn:'נקודת התחלה',k_timer:'טיימר',
-e_OnClick:'בלחיצה',e_OnCorrect:'תשובה נכונה',e_OnWrong:'תשובה שגויה',e_OnStart:'בתחילת השקופית',e_OnTrigger:'כניסה / איסוף',e_OnUse:'שימוש (E)',e_OnAllPickups:'כל הפריטים נאספו',e_OnTimeUp:'הזמן נגמר',
-i_Show:'הצג',i_Hide:'הסתר',i_ShowLayer:'הצג שכבה',i_HideLayer:'הסתר שכבה',i_PlayAnim:'נגן אנימציה',i_AskQuiz:'שאל את השאלה',i_Kill:'הסר',i_NextSlide:'שקופית הבאה',i_PrevSlide:'שקופית קודמת',i_GoToSlide:'עבור לשקופית',i_GoToScene:'עבור לסצנה',i_AddScore:'הוסף ניקוד',i_SetVar:'קבע משתנה',i_ShowMessage:'הצג הודעה',i_Complete:'סיים קורס',i_Restart:'התחל מחדש',
-a_Show:'הצג את {0}',a_Hide:'הסתר את {0}',a_ShowLayer:'הצג את השכבה {0}',a_HideLayer:'הסתר את השכבה {0}',a_PlayAnim:'נגן את האנימציה של {0}',a_AskQuiz:'שאל את השאלה של {0}',a_Kill:'הסר את {0}',a_NextSlide:'עבור לשקופית הבאה',a_PrevSlide:'חזור לשקופית הקודמת',a_GoToSlide:'עבור לשקופית {1}',a_GoToScene:'עבור לסצנה {1}',a_AddScore:'הוסף {1} לניקוד',a_SetVar:'קבע {1}',a_ShowMessage:'הצג הודעה: {1}',a_Complete:'סיים את הקורס ודווח ציון',a_Restart:'התחל את הקורס מחדש',
-w_OnClick:'כשהמשתמש לוחץ על {0}',w_OnCorrect:'כשעונים נכון על {0}',w_OnWrong:'כשעונים לא נכון על {0}',w_OnStart:'כשהשקופית מתחילה',w_OnTrigger:'כשהשחקן נכנס ל{0}',w_OnTriggerP:'כשהשחקן אוסף את {0}',w_OnUse:'כשהשחקן לוחץ E ליד {0}',w_OnAllPickups:'כשכל הפריטים נאספו',w_OnTimeUp:'כשהזמן של {0} נגמר',
-ph_AddScore:'10',ph_SetVar:'שם=ערך',ph_ShowMessage:'טקסט, אפשר {score}',
-an_none:'ללא',an_fade:'דהייה',an_slideUp:'מלמטה',an_slideDown:'מלמעלה',an_slideLeft:'מימין',an_slideRight:'משמאל',an_pop:'הקפצה',an_zoom:'זום',an_blur:'מיקוד',an_flip:'היפוך',an_wipe:'חשיפה',
-es_smooth:'חלק',es_spring:'קפיצי',es_inout:'רך',es_linear:'לינארי',lp_none:'ללא',lp_pulse:'פעימה',lp_float:'ריחוף',lp_glow:'זוהר'
-},en:{
+const T={en:{
 brand:'Course studio',i_StartDialog:'Start dialogue',a_StartDialog:'Start the dialogue of {0}',e_OnDialogEnd:'Dialogue ends',w_OnDialogEnd:'When the dialogue with {0} ends',addDlg:'+ Add dialogue',dlgH:'Dialogue',dlgSub:'questions and answers that feed the score',dStep:'Step {0}',dSpeaker:'Speaker',dText:'What the character says',dChoice:'Answer {0}',dPts:'Points',dThen:'Then',dNext:'Next step',dEnd:'End dialogue',dCorrect:'This is the correct answer',dFb:'Feedback after choosing',dAddChoice:'+ Answer',dAddStep:'+ Step',rmDlg:'Remove dialogue',dlgNote:'A step without answers shows a Continue button. A correct choice fires the Correct answer event and its points go to the score. Learners can also pick with keys 1 to 9.',libNet:'Props from the web',libBasic:'Basic, built in code',libCredit:'Models by Kenney, Sara Vieira and Creativetrio, all under CC0 for free use.',libCredit1:'Library model by {0}, CC0 licence.',lc_male:'Man in suit','lc_survivor-male':'Worker','lc_survivor-female':'Worker (woman)','lc_skater-male':'Young man','lc_skater-female':'Young woman','lm_sci-fi-crate':'Metal crate',lm_chest:'Wooden chest',lm_barrel:'Wooden barrel','lm_delivery-truck':'Delivery van',lm_van:'Van',lm_truck:'Truck',lm_shovel:'Shovel',lm_bench:'Bench',lm_plant:'Large plant','lm_low-poly-tree':'Tree','lm_tree-small':'Small tree',lm_can:'Tin can','lm_soda-can':'Soda can',lm_bottle:'Bottle',lm_cup:'Cup','lm_k-wall-high':'High wall','lm_k-wall-low':'Low wall','lm_k-platform':'Platform','lm_k-flag':'Flag','lm_k-coin':'Coin','lm_house-3':'House','lm_library-large':'Library building','lm_k-building-small-a':'Building','lm_k-building-garage':'Garage','lm_k-pavement-fountain':'Fountain','lm_k-road-straight-lightposts':'Road with lights','lm_k-grass-trees-tall':'Tree patch',s_lib:'Library',k_cone:'Cone',k_pyramid:'Pyramid',k_ramp:'Ramp',k_stairs:'Stairs',k_model:'3D model',pr_forklift:'Forklift',pr_ladder:'Ladder',pr_toolbox:'Toolbox',pr_bin:'Bin',pr_firstaid:'First aid',pr_locker:'Locker',pr_barrier:'Barrier',pr_lamp:'Lamp post',pr_monitor:'Monitor',pr_sofa:'Sofa',skyH:'Sky',wallsH:'Perimeter walls',wallsOn:'Walls around the world',sky_day:'Day',sky_sunset:'Sunset',sky_overcast:'Overcast',sky_night:'Night',sky_indoor:'Indoors',sky_custom:'Solid colour',rampNote:'The player can walk up these. They rise toward the object\'s +Z; rotate to aim them.',libH:'3D library',libNeedWorld:'Select a 3D slide to add items to its world.',libShapes:'Shapes',libProps:'Props',libChars:'Characters',libMine:'My models',upload:'+ Upload model',dropHint:'or drop a file here',uploadNote:'GLB is best. Embedded GLTF or OBJ also work. Up to 4MB per model, since models are stored inside the project and packed into exports.',noAssets:'No models uploaded yet.',libFree:'Free models to download',libModel:'Want to model your own?',tooBig:'The file is over 4MB. Reduce polygons or texture size and try again.',badModel:'Could not read that file. Try GLB.',uploaded:'Model added to the library',src_poly:'Thousands of low-poly models, most under CC0',src_kenney:'CC0 model packs, free for any use',src_quat:'CC0 characters, environments and props',src_sketch:'Downloadable models. Check each model\'s licence before use',src_blender:'Free modelling software. Export: File › Export › glTF 2.0 (.glb)',k_prop:'Prop',texH:'Texture',charH:'Character',propH:'Prop',skin:'Skin tone',accentF:'Vest / tie colour',shirtF:'Shirt colour',scaleF:'Scale',floorTex:'Floor texture',mainColor:'Colour',tx_dev:'Dev grid',tx_concrete:'Concrete',tx_wood:'Wood',tx_metal:'Metal',tx_brick:'Brick',tx_tiles:'Tiles',tx_grass:'Grass',tx_asphalt:'Asphalt',tx_stripes:'Hazard stripes',tx_plain:'Plain',ch_worker:'Field worker',ch_office:'Office worker',ch_guide:'Instructor',pr_crate:'Crate',pr_pallet:'Pallet',pr_barrel:'Barrel',pr_cone:'Cone',pr_shelf:'Storage rack',pr_table:'Table',pr_chair:'Chair',pr_extinguisher:'Extinguisher',pr_door:'Door',pr_plant:'Plant',pr_sign:'Warning sign',b_nodes:'Node map',allScenes:'Whole course',fitB:'Fit to window',layoutB:'Auto layout',zoomIn:'Zoom in',zoomOut:'Zoom out',ghint:'Drag to move, wheel to zoom, double-click a slide to edit it, drag a red dot onto another slide to connect, click an arrow label to open its trigger',startB:'Start',completeB:'Completes course',noExit:'No exit',visStart:'Visible at start',opensOn:'Opens on {0}',objs:'{0} objects',linked:'Added a Continue button on layer {0}',prevS:'Previous slide',nextS:'Next slide',editB:'Edit',r_home:'Home',r_insert:'Insert',r_anim:'Animations',r_trig:'Triggers',r_view:'View',
 g_slides:'Slides',g_edit:'Edit',g_history:'History',g_preview:'Preview',g_objects:'Objects',g_world:'3D world',g_mods:'Mod components',g_entrance:'Entrance animation',g_timing:'Timing',g_trig:'Triggers',g_data:'Data',g_views:'Views',g_lang:'Interface language',g_project:'Project',
 b_newSlide:'Slide',b_new3d:'3D slide',b_newScene:'Scene',b_newLayer:'Layer',b_dup:'Duplicate',b_del:'Delete',b_undo:'Undo',b_redo:'Redo',b_pvSlide:'This slide',b_pvScene:'This scene',b_pvAll:'Entire project',b_preview:'Preview',b_play:'▶ Preview',b_export:'Publish',b_install:'Install as app',b_open:'Open in app',
@@ -1343,16 +1308,7 @@ TD.register({
 });`;
 
 /* ---------- sample course (hybrid: slides → WASD mission → slides) ---------- */
-const DC={he:{title:'בטיחות במחסן, הדרכת חובה',sc:['מבוא','בדיקת ידע','משימת שטח','סיום'],sl:['פתיחה','שלושה כללים','שאלה','מחסן','סיום'],kick:'הדרכת חובה, כעשר דקות',big:'בטיחות במחסן',sub:'שלושה כללים, שאלה אחת ומשימת שטח בתלת־ממד.\nבסוף תקבל ציון שנשלח למערכת הלמידה.',start:'התחל',
-rulesT:'שלושה כללים שמונעים את רוב התאונות',r:[['מעבר פנוי','שום דבר לא נשאר על הרצפה: לא נוזל, לא כבל ולא ארגז.'],['יציאה פתוחה','יציאות חירום ושלטי יציאה תמיד גלויים ונגישים.'],['מדווחים מיד','ראית מפגע? מסמנים את האזור ומדווחים לממונה.']],toQuiz:'לבדיקת ידע',score:'ניקוד',qk:'שאלה 1 מתוך 1',
-q:'עובד רואה נוזל שנשפך במעבר. מה הצעד הראשון?',qo:['עוקפים בזהירות וממשיכים','מסמנים את האזור ומדווחים מיד','מחכים לסוף המשמרת ומנקים'],okL:'משוב נכון',badL:'משוב שגוי',okT:'נכון!',okB:'סימון ודיווח מונעים את ההחלקה הבאה. קיבלת 15 נקודות.',badT:'לא בדיוק',badB:'קודם מסמנים את האזור ומדווחים, ורק אז מטפלים.',cont:'למשימת השטח',
-briefL:'תדריך',briefT:'משימת שטח',briefB:'במחסן מחכים שלושה מפגעים. גש אליהם, לחץ E וענה נכון כדי לתקן כל אחד. בסוף צא דרך דלת החירום הירוקה.',briefBtn:'יוצאים לשטח',hint:'דברו עם אבי (E), אספו את הקסדה, תקנו 3 מפגעים\nוצאו ביציאה הירוקה.',fixed:'מפגע טופל, +10',wrong:'לא בדיוק. נסה שוב',
-spill:['נוזל שנשפך','בדוק את הנוזל','נוזל על הרצפה במעבר. מה הצעד הראשון?',['מסמנים את האזור ומדווחים','מנגבים עם הנעל','ממשיכים, מישהו אחר יטפל'],0],
-cable:['כבל חוצה מעבר','בדוק את הכבל','כבל חשמל חוצה את המעבר. מה עושים?',['מעבירים מעליו עגלה בזהירות','מנתבים אותו לצד ומכסים במגן כבלים','מדביקים אותו לרצפה בסלוטייפ'],1],
-block:['יציאה חסומה','בדוק את היציאה','יציאת החירום חסומה בארגזים. מה נכון?',['זה בסדר כל עוד זה זמני','מפנים מיד ומדווחים לממונה','תולים שלט זהירות'],1],
-sign:'יציאת חירום',dana:'דנה, מחסנאית',danaUse:'דבר עם דנה',danaMsg:'דנה: דלת החירום חייבת להישאר פנויה תמיד.',ron:'רון, מדריך',ronUse:'דבר עם רון',ronMsg:'רון: זכור, קודם מסמנים ומדווחים.',npc:'אבי, ממונה בטיחות',npcUse:'דבר עם אבי',npcMsg:'אבי: שלושה מפגעים מחכים לך. בהצלחה!',aviBye:'סיימת את השיחה עם אבי',aviDlg:[{speaker:'אבי',text:'שלום! לפני שאתה יוצא למחסן, שאלה קצרה: מלגזה נוסעת לאחור לכיוונך. מה עושים?',choices:[{text:'עומדים מאחוריה כדי לכוון את הנהג',points:0,correct:false,feedback:'מסוכן. הנהג לא רואה מה שמאחוריו.'},{text:'מתרחקים ויוצרים קשר עין עם הנהג',points:10,correct:true,feedback:'נכון. קשר עין לפני כל מעבר ליד מלגזה.'},{text:'ממשיכים ללכת, יש לה צפצוף',points:0,correct:false,feedback:'צפצוף לא אומר שהנהג ראה אותך.'}]},{speaker:'אבי',text:'ועוד אחת: למה חשוב לדעת איפה המטף הקרוב?',choices:[{text:'כי בשעת חירום אין זמן לחפש',points:5,correct:true,feedback:'בדיוק. מזהים מטף ויציאה בכל מקום חדש.'},{text:'זה תפקיד של הממונה בלבד',points:0,correct:false,feedback:'כל עובד צריך לדעת. שניות קובעות.'}]},{speaker:'אבי',text:'מעולה. עכשיו לך למצוא את שלושת המפגעים. בהצלחה!',choices:[]}],helmet:'קסדה',helmetMsg:'אספת ציוד מגן, +5',
-endT:'כל הכבוד',endS:'הניקוד שלך: {score} מתוך 65',endN:'בגרסת SCORM הציון וההשלמה נשלחים אוטומטית למערכת הלמידה.',again:'להתחיל מחדש',
-n:{ring:'טבעת',dot:'נקודה',band:'פס',kick:'כותרת משנה',title:'כותרת',sub:'תיאור',go:'כפתור התחל',card:'כרטיס',head:'כותרת',body:'גוף',next:'כפתור המשך',meter:'מד ניקוד',count:'מונה',q:'שאלה',dim:'רקע מעומעם',panel:'חלונית',msg:'הודעה',wall:'קיר',rack:'מדף אחסון',bench:'ספסל',van:'רכב משלוחים',plat:'במה',stairs:'מדרגות',forklift:'מלגזה',barrier:'מחסום',locker:'לוקר',bin:'פח',cone:'קונוס',sign:'שלט אזהרה',table:'שולחן',chair:'כיסא',plant:'עציץ',ext:'מטף',crates:'ערימת ארגזים',pallet:'משטח',drum:'חבית',door:'דלת חירום',exit:'אזור יציאה',spawn:'התחלה',task:'משימה',note:'הערה',again:'התחל מחדש'}},
+const DC={
 en:{title:'Warehouse Safety, Required Training',sc:['Introduction','Knowledge check','Field mission','Wrap-up'],sl:['Opening','Three rules','Question','Warehouse','Finish'],kick:'Required training, about 10 minutes',big:'Warehouse Safety',sub:'Three rules, one question and a 3D field mission.\nYour score goes to the LMS at the end.',start:'Start',
 rulesT:'Three rules that prevent most accidents',r:[['Clear aisles','Nothing stays on the floor: no spills, no cables, no boxes.'],['Open exits','Emergency exits and signs are always visible and reachable.'],['Report at once','Spotted a hazard? Mark the area and tell your supervisor.']],toQuiz:'Knowledge check',score:'Score',qk:'Question 1 of 1',
 q:'A worker sees a spill in the aisle. What comes first?',qo:['Step around it and carry on','Mark the area and report it right away','Clean it at the end of the shift'],okL:'Correct feedback',badL:'Incorrect feedback',okT:'Correct!',okB:'Marking and reporting stops the next slip. You earned 15 points.',badT:'Not quite',badB:'First mark the area and report it, then deal with it.',cont:'To the field mission',
@@ -1364,7 +1320,7 @@ sign:'EMERGENCY EXIT',dana:'Dana, Storekeeper',danaUse:'Talk to Dana',danaMsg:'D
 endT:'Well done',endS:'Your score: {score} of 65',endN:'In the SCORM build, score and completion go to your LMS automatically.',again:'Start over',
 n:{ring:'Ring',dot:'Dot',band:'Band',kick:'Kicker',title:'Title',sub:'Description',go:'Start button',card:'Card',head:'Heading',body:'Body',next:'Next button',meter:'Score meter',count:'Counter',q:'Question',dim:'Dim backdrop',panel:'Panel',msg:'Message',wall:'Wall',rack:'Storage rack',bench:'Bench',van:'Delivery van',plat:'Platform',stairs:'Stairs',forklift:'Forklift',barrier:'Barrier',locker:'Locker',bin:'Bin',cone:'Cone',sign:'Warning sign',table:'Table',chair:'Chair',plant:'Plant',ext:'Extinguisher',crates:'Crate stack',pallet:'Pallet',drum:'Drum',door:'Exit door',exit:'Exit zone',spawn:'Start',task:'Task',note:'Note',again:'Start over'}}};
 function demo(L){
-  const C=DC[L]||DC.he, N=C.n, al='right';
+  L='en'; const C=DC.en, N=C.n, al='right';
   const grad='radial-gradient(120% 120% at 15% 90%,#2b3239 0%,#121518 62%)';
   const base=(objs,id)=>({id:id||uid('ly'),name:'',objects:objs});
   const fb=(id,name,ok)=>({id,name,visible:false,modal:true,objects:[
@@ -1539,7 +1495,7 @@ function renderRibbon(){
 $('#rtabs').addEventListener('click',e=>{ const b=e.target.closest('[data-rt]'); if(b){ rtab=b.dataset.rt; renderRibbon(); } });
 const anPv=document.createElement('div'); anPv.className='anpv'; anPv.hidden=true; anPv.setAttribute('aria-hidden','true'); anPv.innerHTML='<div class="anpv-st"></div><div class="anpv-l"><b></b><small></small></div>'; document.body.appendChild(anPv);
 let anPvK=null, anPvT=0;
-function anPvPlay(){ if(!anPvK) return; const st=anPv.querySelector('.anpv-st'), rtl=P&&P.settings&&P.settings.lang==='he';
+function anPvPlay(){ if(!anPvK) return; const st=anPv.querySelector('.anpv-st');
   st.innerHTML='<div class="anpv-card"><i></i><div class="fo-t">Sample Text</div><span></span><span class="s"></span></div>';
   const c=st.firstChild, so=findObj(sel_()), a=so&&so.anim||{}; RT.animIn(c,{in:anPvK,dur:anPvK==='letters'||anPvK==='words'?.7:(+a.dur||.7),ease:a.ease||'smooth'});
   clearTimeout(anPvT); anPvT=setTimeout(anPvPlay,2100); }
@@ -1575,7 +1531,7 @@ rbody.addEventListener('click',e=>{
 
 /* ---------- inserts ---------- */
 function insertObj(k,extra){
-  const c=RT.components[k], al=P.settings.lang==='en'?'left':'right';
+  const c=RT.components[k], al=P.settings.lang==='he'?'right':'left';
   const D={text:{w:420,h:60,text:kl('text'),style:{color:'#ffffff',size:28,weight:600,align:al},anim:Object.assign(A('riseBlur',0,.8),{ease:'expo'})},
     button:{w:200,h:54,text:kl('button'),style:{bg:'#e8251a',color:'#ffffff',size:19,radius:10},anim:A('pop',0,.5,'spring'),outputs:[out('OnClick','!game','NextSlide')]},
     shape:{w:200,h:200,style:{bg:'#e8251a',radius:16},anim:A('pop',0,.6,'spring')},
@@ -1749,7 +1705,7 @@ function startConnect(e,node,row){
 }
 function connect(s,row,tgt){
   const flat=allSlides(), fi=flat.findIndex(a=>a.s===s), next=!!(flat[fi+1]&&flat[fi+1].s===tgt), L=s.layers[row<0?0:Math.min(row,s.layers.length-1)];
-  const en=P.settings.lang==='en', w=200, h=52, label=en?'Continue':'המשך';
+  const en=P.settings.lang!=='he', w=200, h=52, label=en?'Continue':'המשך';
   mut(()=>{ L.objects.push({id:uid('o'),name:label,kind:'button',x:en?SW()-40-w:40,y:SH()-40-h,w,h,text:label,style:{bg:'#e8251a',color:'#ffffff',size:18,radius:10},anim:A('pop',0,.5,'spring'),outputs:[out('OnClick','!game',next?'NextSlide':'GoToSlide',next?'':tgt.id)]}); });
   status(t('linked',layerName(L,s.layers.indexOf(L),s)));
 }
@@ -1771,7 +1727,7 @@ function fitStage(){ const w=stageWrap.clientWidth-40,h=stageWrap.clientHeight-4
 new ResizeObserver(fitStage).observe(stageWrap);
 const ectx=()=>({vars:Object.assign({score:20},P.vars),lang:P.settings.lang,edit:true,fire(){}});
 function renderStage(){
-  const s=SL(); stage.innerHTML=''; stage.dir=P.settings.lang==='en'?'ltr':'rtl';
+  const s=SL(); stage.innerHTML=''; stage.dir=P.settings.lang==='he'?'rtl':'ltr';
   stage.style.background=isW()?`linear-gradient(${(s.world||{}).sky||'#b9c6cf'},#4a4f54)`:(s.bg||'#111');
   if(isW()){ const n=document.createElement('div'); n.className='wnote'; n.textContent=t('wnote'); stage.appendChild(n); }
   if(ly>0) s.layers[0].objects.forEach(o=>{ const el=RT.makeEl(o,ectx()); el.classList.add('eo','ebase'); stage.appendChild(el); });
@@ -1854,7 +1810,7 @@ function showPanes(){
 $('#vseg').addEventListener('click',e=>{ const b=e.target.closest('[data-view]'); if(!b) return; view=b.dataset.view; if(view==='world'&&selType==='obj'){ sel=null; selType=null; } if(view==='layer'&&selType==='ent'){ sel=null; selType=null; } renderAll(); });
 
 /* ---------- thumbnails ---------- */
-function fillMini(box,s,objs,scale){ const m=document.createElement('div'); m.className='mini'; m.dir=P.settings.lang==='en'?'ltr':'rtl'; { const bw=box.clientWidth||(scale?NW:46), bh=box.clientHeight||(scale?TH:26), k=Math.min(bw/SW(),bh/SH()); m.style.transform=`translate(${(bw-SW()*k)/2}px,${(bh-SH()*k)/2}px) scale(${k})`; } m.style.background=s.type==='world'?`linear-gradient(${(s.world||{}).sky||'#b9c6cf'},#4a4f54)`:(s.bg||'#111');
+function fillMini(box,s,objs,scale){ const m=document.createElement('div'); m.className='mini'; m.dir=P.settings.lang==='he'?'rtl':'ltr'; { const bw=box.clientWidth||(scale?NW:46), bh=box.clientHeight||(scale?TH:26), k=Math.min(bw/SW(),bh/SH()); m.style.transform=`translate(${(bw-SW()*k)/2}px,${(bh-SH()*k)/2}px) scale(${k})`; } m.style.background=s.type==='world'?`linear-gradient(${(s.world||{}).sky||'#b9c6cf'},#4a4f54)`:(s.bg||'#111');
   objs.forEach(o=>{ if(!o.hidden) m.appendChild(RT.makeEl(o,ectx())); }); box.prepend(m); }
 /* ---------- timeline ---------- */
 function renderTimeline(){
@@ -1948,7 +1904,7 @@ function addTrig(own){ const src=getOwner(own); if(!src) return; const type=owne
   mut(()=>{ src.outputs=src.outputs||[]; src.outputs.push(out(evs[0],'!game',type==='obj'&&src.kind==='button'?'NextSlide':'ShowMessage','')); editTrig={own,i:src.outputs.length-1}; stab='trig'; }); }
 function quizHTML(q){ return `<div class="sec"><div class="sh">${t('question')}</div>${fld(t('qText'),'quiz.question',q.question,'area')}
   <label class="f">${t('answers')}<textarea data-k="quiz.options" data-t="lines" data-re="1" dir="auto">${esc((q.options||[]).join('\n'))}</textarea></label>
-  ${selF(t('correctF'),'quiz.correct',q.correct,(q.options||[]).map((x,i)=>[i,String.fromCharCode((P.settings.lang==='en'?65:1488)+i)+', '+x]),'data-t="n"')}</div>`; }
+  ${selF(t('correctF'),'quiz.correct',q.correct,(q.options||[]).map((x,i)=>[i,String.fromCharCode(65+i)+', '+x]),'data-t="n"')}</div>`; }
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 function picker(key,val,items){ return `<div class="swg">${items.map(([v,label,img,ap])=>`<button class="sw${String(v)===String(val)?' on':''}" data-pick="${esc(key)}" data-val="${esc(v)}" title="${esc(label)}" aria-pressed="${String(v)===String(val)}">${img?`<img src="${img}" alt="">`:ap?`<img data-aprev="${esc(ap)}" src="${BLANK}" alt="">`:''}<span>${esc(label)}</span></button>`).join('')}</div>`; }
 const LIBCH=()=>Object.keys(RT.LIBM).filter(k=>RT.LIBM[k].cat==='char'), LIBPR=()=>Object.keys(RT.LIBM).filter(k=>RT.LIBM[k].cat!=='char');
@@ -1959,7 +1915,7 @@ const propItems=()=>Object.keys(RT.PROPS).map(k=>[k,t('pr_'+k),RT.modelPreview('
 
 function dialogHTML(it){
   const d=it.dialog; if(!d) return `<div class="brow" style="margin:8px 0"><button class="btn sm" data-act="adddlg">${t('addDlg')}</button></div>`;
-  const steps=d.steps||[], L=i=>String.fromCharCode((P.settings.lang==='en'?65:1488)+i), nextOpts=()=>[['',t('dNext')],['end',t('dEnd')]].concat(steps.map((s,j)=>[String(j),t('dStep',j+1)]));
+  const steps=d.steps||[], L=i=>String.fromCharCode(65+i), nextOpts=()=>[['',t('dNext')],['end',t('dEnd')]].concat(steps.map((s,j)=>[String(j),t('dStep',j+1)]));
   return `<div class="sec"><div class="sh">${t('dlgH')} <span>${t('dlgSub')}</span></div>${steps.map((st,i)=>{ const pre=`dialog.steps.${i}.`;
     return `<div class="dst"><div class="dsh"><b>${t('dStep',i+1)}</b><button class="x" data-act="dstepdel" data-i="${i}" aria-label="${esc(t('remove'))}">✕</button></div>
     ${fld(t('dSpeaker'),pre+'speaker',st.speaker||'')}${fld(t('dText'),pre+'text',st.text||'','area')}
@@ -2019,7 +1975,7 @@ function renderProps(){
     h+=`<div class="ih"><span class="tag">${t('sceneH')}</span><b dir="auto">${esc(sc.name)}</b></div>${fld(t('name'),'name',sc.name)}<p class="note">${t('sceneNote')}</p>`;
   } else if(selType==='root'){
     const n=allSlides().reduce((a,x)=>a+x.s.layers.reduce((b,L)=>b+L.objects.length,0)+((x.s.world||{}).entities||[]).length,0);
-    h+=`<div class="ih"><b>${t('projH')}</b></div>${fld(t('courseTitle'),'title',P.title)}${selF(t('playerLang'),'settings.lang',P.settings.lang||'he',[['en','Left to right'],['he','Right to left']],'data-re="1"')}${selF('Slide transition','settings.trans',P.settings.trans||'fade',[['fade','Fade'],['push','Push'],['zoom','Zoom'],['none','None']])}${fld('Swipe between slides on touch screens','settings.swipeNav',!!P.settings.swipeNav,'check')}${selF('On phones','settings.phoneLayout',P.settings.phoneLayout||'auto',[['auto','Fit both: reflow upright, fill sideways'],['rotate','Always sideways'],['fit','Keep the designed layout']])}${selF('Stage size','settings.sizeKey',P.settings.sizeKey||'desktop',Object.entries(SIZES).map(([k,v])=>[k,v.label+' '+v.ratio+', '+v.w+'×'+v.h]),'data-re="1"')}
+    h+=`<div class="ih"><b>${t('projH')}</b></div>${fld(t('courseTitle'),'title',P.title)}${selF(t('playerLang'),'settings.lang',P.settings.lang||'en',[['en','Left to right'],['he','Right to left']],'data-re="1"')}${selF('Slide transition','settings.trans',P.settings.trans||'fade',[['fade','Fade'],['push','Push'],['zoom','Zoom'],['none','None']])}${fld('Swipe between slides on touch screens','settings.swipeNav',!!P.settings.swipeNav,'check')}${selF('On phones','settings.phoneLayout',P.settings.phoneLayout||'auto',[['auto','Fit both: reflow upright, fill sideways'],['rotate','Always sideways'],['fit','Keep the designed layout']])}${selF('Stage size','settings.sizeKey',P.settings.sizeKey||'desktop',Object.entries(SIZES).map(([k,v])=>[k,v.label+' '+v.ratio+', '+v.w+'×'+v.h]),'data-re="1"')}
     <div class="sec"><div class="sh">${t('scoreH')} <span>${t('scoreSub')}</span></div><div class="fr">${fld(t('pass'),'settings.passScore',P.settings.passScore,'num')}${fld(t('maxS'),'settings.maxScore',P.settings.maxScore,'num')}</div><p class="note">${t('completeNote')}</p></div>
     <div class="sec"><div class="sh">${t('varsH')} <span>${t('varsSub')}</span></div>${Object.keys(P.vars||{}).map(k=>`<div class="vr"><input data-vname="${esc(k)}" value="${esc(k)}" ${k==='score'?'disabled':''} dir="ltr"><input data-k="vars.${esc(k)}" value="${esc(P.vars[k])}" dir="ltr">${k==='score'?'<span></span>':`<button class="x" data-act="delvar" data-v="${esc(k)}">✕</button>`}</div>`).join('')}<button class="btn sm" data-act="addvar">${t('addVar')}</button></div>
     <p class="note">${t('stats',P.scenes.length,allSlides().length,n)}</p>`;
@@ -2160,7 +2116,7 @@ sb.addEventListener('click',e=>{
     addvar:()=>mut(()=>{ let n=1; while(('var'+n) in P.vars) n++; P.vars['var'+n]=0; }),
     delvar:()=>mut(()=>{ delete P.vars[b.dataset.v]; }),
     demo:()=>mut(()=>{ P=demo(lang); goSlide(0,0); sel='root'; selType='root'; }),
-    blank:()=>mut(()=>{ P={title:lang==='en'?'New course':'לומדה חדשה',settings:{passScore:60,maxScore:100,lang},vars:{score:0},mods:[],scenes:[{id:uid('sc'),name:t('newSceneN',1),slides:[newSlide(false)]}]}; goSlide(0,0); }),
+    blank:()=>mut(()=>{ P={title:'New course',settings:{passScore:60,maxScore:100,lang:(P.settings&&P.settings.lang)||'en'},vars:{score:0},mods:[],scenes:[{id:uid('sc'),name:t('newSceneN',1),slides:[newSlide(false)]}]}; goSlide(0,0); }),
     impjson:()=>$('#fJson').click(), expjson:()=>doExport('json'),
     inscomp:()=>insertObj(b.dataset.k2),
     delmod:()=>mut(()=>{ P.mods.splice(+b.dataset.i,1); }),
@@ -2200,7 +2156,7 @@ function applyStatic(){
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   document.title='Thunder Dome';
 }
-function setLang(l){ lang=l; gFitted=false; try{ localStorage.setItem(LKEY,l); }catch(e){} applyStatic(); renderAll(); }
+function setLang(l){ lang='en'; gFitted=false; try{ localStorage.setItem(LKEY,l); }catch(e){} applyStatic(); renderAll(); }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 function renderAll(){ stageVars(); RT.setAssets(P.assets); $('#ptitle').value=P.title||''; renderRibbon(); renderCrumb(); showPanes(); renderStage(); renderMap(); renderTimeline(); renderSide(); renderLayers(); schedule3D(); }
 $('#ptitle').addEventListener('focus',()=>{ pend=JSON.stringify(P); });
@@ -2254,7 +2210,7 @@ function usedLib(){ const keys=new Set(); allSlides().forEach(a=>((a.s.world||{}
 function bufToB64(buf){ const u=new Uint8Array(buf); let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); }
 async function libData(){ const out={}; for(const k of usedLib()){ try{ const r=await fetch((RT.LIBURL&&RT.LIBURL[k])||('models/'+k+'.glb')); if(r.ok) out[k]='data:model/gltf-binary;base64,'+bufToB64(await r.arrayBuffer()); }catch(e){} } return out; }
 function buildHTML(scorm,lib){
-  lib=lib||{}; const rt=document.getElementById('forge-runtime').textContent, data=JSON.stringify(P).replace(/</g,'\\u003c'), L=P.settings.lang==='en'?'en':'he', needLoaders=(P.assets||[]).length||Object.keys(lib).length;
+  lib=lib||{}; const rt=document.getElementById('forge-runtime').textContent, data=JSON.stringify(P).replace(/</g,'\\u003c'), L=P.settings.lang==='he'?'he':'en', needLoaders=(P.assets||[]).length||Object.keys(lib).length;
   return '<!DOCTYPE html>\n<html lang="'+L+'" dir="'+(L==='en'?'ltr':'rtl')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>'+esc(P.title)+'</title>'+
     '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">'+
     '<script src="'+THREE_URL+'"><\/script>'+(needLoaders?'<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"><\/script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"><\/script>':'')+'<style>'+FONTCSS+'html,body{margin:0;height:100%;background:#000}html,body{overscroll-behavior:none}#app{position:fixed;inset:0;height:100dvh;touch-action:manipulation}</style></head><body><div id="app"></div>'+
@@ -2458,7 +2414,7 @@ function deskReady(d){
 }
 
 /* ---------- start screen ---------- */
-let WL={size:'desktop',lang:'he'}; try{ WL.size=localStorage.getItem('forge.size')||'desktop'; WL.lang=localStorage.getItem('forge.clang')||'he'; }catch(e){}
+let WL={size:'desktop',lang:'en'}; try{ WL.size=localStorage.getItem('forge.size')||'desktop'; WL.lang=localStorage.getItem('forge.clang')||'en'; }catch(e){}
 function wlRender(){
   $('#wlSizes').innerHTML=Object.entries(SIZES).map(([k,v])=>{ const sc=Math.min(80/v.w,56/v.h); return `<button type="button" class="wlsz${WL.size===k?' on':''}" role="radio" aria-checked="${WL.size===k}" data-sz="${k}"><span class="fr"><i style="width:${Math.round(v.w*sc)}px;height:${Math.round(v.h*sc)}px"></i></span><b>${v.label}</b><small>${v.ratio}, ${v.w}×${v.h}</small></button>`; }).join('');
   document.querySelectorAll('[data-cl]').forEach(b=>{ b.classList.toggle('on',b.dataset.cl===WL.lang); b.setAttribute('aria-checked',b.dataset.cl===WL.lang); });
@@ -2473,9 +2429,9 @@ function wlShow(startup){
 }
 function wlHide(){ $('#welcome').hidden=true; if(typeof maybeTour==='function') maybeTour(); }
 function makeProject(sample){
-  const L=WL.lang, sz=sample?SIZES.desktop:SIZES[WL.size]||SIZES.desktop, key=sample?'desktop':WL.size;
-  const p=sample?demo(L):{title:L==='he'?'לומדה חדשה':'New course',settings:{passScore:60,maxScore:100,lang:L},vars:{score:0},mods:[],scenes:[{id:uid('sc'),name:L==='he'?'סצנה 1':'Scene 1',slides:[newSlide(false)]}]};
-  if(!sample) p.scenes[0].slides[0].name=L==='he'?'שקופית 1':'Slide 1';
+  const L=sample?'en':WL.lang, sz=sample?SIZES.desktop:SIZES[WL.size]||SIZES.desktop, key=sample?'desktop':WL.size;
+  const p=sample?demo(L):{title:'New course',settings:{passScore:60,maxScore:100,lang:L},vars:{score:0},mods:[],scenes:[{id:uid('sc'),name:'Scene 1',slides:[newSlide(false)]}]};
+  if(!sample) p.scenes[0].slides[0].name='Slide 1';
   p.settings.size={w:sz.w,h:sz.h}; p.settings.sizeKey=key; p.settings.trans='fade'; if(key==='mobile') p.settings.swipeNav=true; return p;
 }
 $('#wlSizes').addEventListener('click',e=>{ const b=e.target.closest('[data-sz]'); if(!b) return; WL.size=b.dataset.sz; try{ localStorage.setItem('forge.size',WL.size); }catch(x){} wlRender(); $('#welcome [data-sz="'+WL.size+'"]').focus(); });
