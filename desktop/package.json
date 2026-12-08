@@ -1,0 +1,88 @@
+{
+  "name": "thunder-dome",
+  "version": "1.0.0-alpha",
+  "description": "Free, open source studio for courses that play like games",
+  "main": "src/main.js",
+  "scripts": {
+    "prepare-app": "node scripts/build-app.js",
+    "start": "npm run prepare-app && electron .",
+    "dist:win": "npm run prepare-app && electron-builder --win dir --x64"
+  },
+  "keywords": [],
+  "author": "Thunder Dome",
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "three": "0.128.0",
+    "jszip": "3.10.1"
+  },
+  "productName": "Thunder Dome",
+  "build": {
+    "appId": "app.thunderdome.studio",
+    "productName": "Thunder Dome",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "tdome",
+        "name": "Thunder Dome project",
+        "role": "Editor",
+        "icon": "doc"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Thunder Dome",
+      "artifactName": "Thunder-Dome-Setup-${version}.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "identity": null,
+      "artifactName": "Thunder-Dome-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/thunder-dome.git"
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thunder Dome</title>
+<link rel="stylesheet" href="app/fonts/fonts.css">
+<style>
+html,body{margin:0;height:100%;background:#12161d;color:#e6e9ef;font-family:Poppins,Rubik,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-app-region:drag}
+.wrap{position:relative;height:100%;box-sizing:border-box;padding:40px 44px 34px;display:flex;flex-direction:column}
+.glow{position:absolute;inset:-40% -20% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(46,76,240,.32),rgba(46,76,240,0));pointer-events:none}
+.mark{width:68px;height:68px;animation:in .7s cubic-bezier(.16,1,.3,1) both}
+.bolt{animation:flash 2.4s ease-in-out .6s infinite}
+h1{margin:20px 0 4px;font-size:28px;font-weight:600;letter-spacing:-.2px;animation:in .7s cubic-bezier(.16,1,.3,1) .08s both}
+.ver{font-size:12.5px;color:#8c96a6;animation:in .7s cubic-bezier(.16,1,.3,1) .14s both}
+.sp{flex:1}
+.status{font-size:13px;color:#aab3c2;margin-bottom:10px;min-height:19px}
+.bar{height:4px;border-radius:4px;background:#232a35;overflow:hidden;position:relative}
+.bar i{position:absolute;top:0;bottom:0;left:0;width:0;background:#2e4cf0;border-radius:4px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bar b{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,rgba(112,136,255,0),rgba(112,136,255,.85),rgba(112,136,255,0));animation:sweep 1.3s ease-in-out infinite}
+.err{display:none;font-size:13px;line-height:1.5;color:#ffb4ad;margin-bottom:12px;white-space:pre-wrap;max-height:84px;overflow:auto;-webkit-app-region:no-drag}
+.acts{display:none;gap:8px;-webkit-app-region:no-drag}
+.acts a{font-size:13px;color:#e6e9ef;text-decoration:none;padding:7px 14px;border-radius:7px;background:#232a35;border:1px solid #2c3441}
+.acts a.pri{background:#2e4cf0;border-color:#2e4cf0;color:#fff}
+.failed .bar{display:none}.failed .err{display:block}.failed .acts{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{left:-30%}to{left:100%}}
+@keyframes flash{0%,82%,100%{opacity:1}88%{opacity:.35}92%{opacity:1}95%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<div class="glow"></div>
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 26a13.5 13.5 0 0 1 27 0z" fill="#e6e9ef"/><rect x="2.5" y="27.6" width="27" height="1.8" rx=".9" fill="#e6e9ef"/><path class="bolt" d="M19.6 8 11 19.4h5.3L13 30l9-12.6h-5.4L20.4 8z" fill="#12161d"/></svg>
+<h1>Thunder Dome</h1>
+<div class="ver" id="ver"></div>
+<div class="sp"></div>
+<div class="err" id="err"></div>
+<div class="acts"><a href="td://retry" class="pri">Try again</a><a href="td://log">Open error log</a><a href="td://quit">Quit</a></div>
+<div class="status" id="status">Starting</div>
+<div class="bar"><i id="fill"></i><b></b></div>
+</div>
+<script>
+var q=new URLSearchParams(location.search); document.getElementById('ver').textContent='Version '+(q.get('v')||'').replace('-alpha',' alpha');
+function setStatus(text,pct){ document.getElementById('status').textContent=text; if(pct!=null) document.getElementById('fill').style.width=Math.max(0,Math.min(100,pct))+'%'; }
+function fail(text){ document.getElementById('wrap').classList.add('failed'); document.getElementById('status').textContent='Thunder Dome could not start'; document.getElementById('err').textContent=text||''; }
+</script>
+</body>
+</html>

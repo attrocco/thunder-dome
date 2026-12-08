@@ -1,0 +1,6 @@
+node_modules/
+dist/
+desktop/src/app/
+.DS_Store
+Thumbs.db
+*.log
