@@ -2,10 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thunder Dome</title>
-<meta name="claude:search" content="Thunder Dome: desktop studio for interactive courses and training games. Node map of slides, scenes and layers, ribbon tools, triggers, motion timeline and first-person 3D slides with WASD. English interface, Hebrew or English content, opens .story files, exports HTML5 and SCORM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1261,7 +1259,7 @@ storyH:'Story view',nSlides:'{0} slides',dbl:'Double-click to open a slide',
 saved:'Saved in browser',notSaved:'Not saved locally, export a project file',demoS:'Sample project',loadedS:'Loaded from browser',importedS:'Project imported',badFile:'Not a valid Thunder Dome project file',oneSlide:'At least one slide must remain',baseLock:'The base layer cannot be deleted',
 pvRestart:'Restart',close:'Close',
 exH:'Publish the course',exP:'One file that runs in any browser, or a package that goes straight into your LMS and reports score and completion.',exHtml:'Standalone html file. For a website, a link or email.',exS12:'zip package for most LMSs: score, passed/failed.',exS04:'zip package with separate completion and success.',exJsonT:'Project file',exJson:'json for backup, sharing and later editing.',exNote:'3D slides load three.js from cdnjs, so learners need an internet connection.',
-exPrep:'Preparing {0}…',exSaved:'Saved: {0}',exCancel:'Save cancelled.',exBusy:'A save dialog is already open. Try again in a moment.',exCopy:'Downloads are not available in this view. Copy the content and save it as {0}:',copyB:'Copy',copied:'Copied',exZipNo:'zip downloads are not available in this view. Open the studio in a browser or the Claude app.',exNoZip:'The zip library did not load.',exPack:'Packing SCORM {0}…',exFail:'Packing failed.',no3d:'The 3D engine did not load. Check your connection and reload.',
+exPrep:'Preparing {0}…',exSaved:'Saved: {0}',exCancel:'Save cancelled.',exBusy:'A save dialog is already open. Try again in a moment.',exCopy:'Downloads are not available in this view. Copy the content and save it as {0}:',copyB:'Copy',copied:'Copied',exZipNo:'zip downloads are not available in this view. Open the studio in the desktop app.',exNoZip:'The zip library did not load.',exPack:'Packing SCORM {0}…',exFail:'Packing failed.',no3d:'The 3D engine did not load. Check your connection and reload.',
 k_text:'Text',k_button:'Button',k_shape:'Shape',k_quiz:'Question',k_image:'Image',k_meter:'Score meter',k_box:'Box',k_cylinder:'Cylinder',k_sphere:'Sphere',k_trigger:'Trigger zone',k_pickup:'Pickup',k_npc:'Character',k_hazard:'Hazard',k_label:'Sign',k_spawn:'Player start',k_timer:'Timer',
 e_OnClick:'On click',e_OnCorrect:'Correct answer',e_OnWrong:'Wrong answer',e_OnStart:'Slide starts',e_OnTrigger:'Enter / collect',e_OnUse:'Use (E)',e_OnAllPickups:'All pickups collected',e_OnPickUp:'Picked up',e_OnCursorEnd:'Cursor movie ends',e_OnVideoEnd:'Video ends',w_OnCursorEnd:'When the cursor movie {0} ends',w_OnVideoEnd:'When the video {0} ends',k_video:'Video',k_cursor:'Cursor movie',e_OnThrow:'Thrown',e_OnSit:'Sat on',e_OnObjectEnter:'Object lands inside',w_OnPickUp:'When the player picks up {0}',w_OnThrow:'When the player throws {0}',w_OnSit:'When the player sits on {0}',w_OnObjectEnter:'When a thrown or pushed object lands in {0}',e_OnTimeUp:'Time is up',
 i_Show:'Show',i_Hide:'Hide',i_ShowLayer:'Show layer',i_HideLayer:'Hide layer',i_PlayAnim:'Play animation',i_AskQuiz:'Ask question',i_Kill:'Remove',i_NextSlide:'Next slide',i_PrevSlide:'Previous slide',i_GoToSlide:'Jump to slide',i_GoToScene:'Jump to scene',i_AddScore:'Add score',i_SetVar:'Set variable',i_ShowMessage:'Show message',i_Complete:'Complete course',i_Restart:'Restart course',
@@ -2200,9 +2198,9 @@ document.querySelectorAll('[data-dev]').forEach(b=>b.addEventListener('click',()
 
 /* ---------- export ---------- */
 let DL=null, DESK=null, FONTCSS='';
-if(window.claude&&window.claude.use){
-  window.claude.use('downloads').then(d=>{ DL=d; }).catch(()=>{});
-  window.claude.use('desktop').then(d=>{ if(!d||!d.install) return; DESK=d; deskReady(d); d.install.state().then(s=>{ const b=$('#bInstall');
+if(window.tdHost&&window.tdHost.use){
+  window.tdHost.use('downloads').then(d=>{ DL=d; }).catch(()=>{});
+  window.tdHost.use('desktop').then(d=>{ if(!d||!d.install) return; DESK=d; deskReady(d); d.install.state().then(s=>{ const b=$('#bInstall');
     if(s==='available'){ b.hidden=false; b.dataset.i18n='b_install'; b.textContent=t('b_install'); b.onclick=()=>d.install.request(); } else if(s==='installed'&&d.install.open){ b.hidden=false; b.dataset.i18n='b_open'; b.textContent=t('b_open'); b.onclick=()=>d.install.open(); } }).catch(()=>{}); }).catch(()=>{});
 }
 const slug=()=>((P.title||'lesson').replace(/[^\w֐-׿ \-]/g,'').trim().replace(/\s+/g,' ')||'lesson');

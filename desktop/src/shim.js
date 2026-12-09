@@ -1,4 +1,4 @@
-/* Thunder Dome desktop: give the page the same desktop API it uses inside Claude */
+/* Thunder Dome desktop: expose the native host API (files, menus, downloads) to the studio page */
 (function () {
   var N = window.tdNative; if (!N) return;
   var root = document.documentElement; root.classList.add('td-native');
@@ -14,5 +14,5 @@
   var downloads = { save: async function (o) { var d = o.data, bytes;
     if (typeof d === 'string') bytes = new TextEncoder().encode(d); else if (d instanceof Blob) bytes = new Uint8Array(await d.arrayBuffer()); else bytes = new Uint8Array(d);
     var r = await N.saveExport(o.filename, bytes); if (r && r.declined) { var e = new Error('declined'); e.code = 'declined'; throw e; } return r; } };
-  window.claude = { use: function (n) { return Promise.resolve(n === 'desktop' ? desk : n === 'downloads' ? downloads : null); } };
+  window.tdHost = { use: function (n) { return Promise.resolve(n === 'desktop' ? desk : n === 'downloads' ? downloads : null); } };
 })();
