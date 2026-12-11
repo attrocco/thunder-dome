@@ -2557,7 +2557,8 @@ $('#fdName').addEventListener('input',()=>{ FD.confirm=null; fdOkLabel(); });
 $('#fdlg').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape') fdClose(null); else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){ e.preventDefault(); fdOk(); } });
 $('#ask').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape') askClose('cancel'); });
 $('#msgOk').addEventListener('click',()=>{ $('#msg').hidden=true; });
-$('#irepOk').addEventListener('click',()=>{ $('#irep').hidden=true; }); $('#irep').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape'){ e.preventDefault(); $('#irep').hidden=true; } });
+let irepAfter=null; const irepClose=()=>{ $('#irep').hidden=true; const f=irepAfter; irepAfter=null; if(f) setTimeout(f,120); };
+$('#irepOk').addEventListener('click',irepClose); $('#irep').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape'){ e.preventDefault(); irepClose(); } });
 $('#irepCopy').addEventListener('click',()=>{ const t=$('#irepS').textContent+'\n\n'+$('#irepN').textContent; try{ navigator.clipboard.writeText(t).then(()=>status('Report copied'),()=>status('Could not copy the report')); }catch(e){ status('Could not copy the report'); } }); $('#msg').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape'||e.key==='Enter'){ e.preventDefault(); $('#msg').hidden=true; } });
 $('#askSave').addEventListener('click',()=>askClose('save')); $('#askNo').addEventListener('click',()=>askClose('discard')); $('#askCancel').addEventListener('click',()=>askClose('cancel'));
 document.addEventListener('keydown',e=>{
@@ -2897,11 +2898,11 @@ async function importPublished(z,file,dataKey){
   W=W||720; H=H||540; const pre=Object.entries(SIZES).find(([k,v])=>v.w===W&&v.h===H);
   proj.settings.size={w:W,h:H}; proj.settings.sizeKey=pre?pre[0]:'custom';
   // report
-  const MB=mediaBytes/1048576; let txt='';
-  report.forEach((r,i)=>{ const ok=Object.entries(r.ok).map(([k,v])=>v+' '+k).join(', '); txt+=(i+1)+'. '+r.name+'\n'+(ok?'   Brought over: '+ok+'\n':'')+(r.miss.length?r.miss.map(m=>'   • '+m).join('\n')+'\n':'   Everything on this slide came over.\n')+'\n'; });
+  const MB=mediaBytes/1048576; let txt=''; const PL={videos:'video',buttons:'button',triggers:'trigger',texts:'text',pictures:'picture','hover states':'hover state',layers:'layer','text entries':'text entry',shapes:'shape',questions:'question','player buttons':'player button',variables:'variable',slides:'slide',objects:'object',notes:'note'}, nn=(v,k)=>v+' '+(v===1&&PL[k]?PL[k]:k);
+  report.forEach((r,i)=>{ const ok=Object.entries(r.ok).map(([k,v])=>nn(v,k)).join(', '); txt+=(i+1)+'. '+r.name+'\n'+(ok?'   Brought over: '+ok+'\n':'')+(r.miss.length?r.miss.map(m=>'   • '+m).join('\n')+'\n':'   Everything on this slide came over.\n')+'\n'; });
   const nMiss=report.reduce((a,r)=>a+r.miss.length,0);
-  useProject(proj,null,'Imported '+RAW.length+' slides, '+nObj+' objects and '+nTrig+' triggers from '+file.name+(nMiss?'. '+nMiss+' notes in the import report':''));
-  showReport('Import report',RAW.length+' slides, '+nObj+' objects, '+nTrig+' triggers, '+Object.keys(proj.vars).filter(k=>k!=='score').length+' variables'+(MB>0.05?', '+MB.toFixed(1)+' MB of media':'')+'. Fonts the course used are matched by name: install them, or pick another font for each text.',txt.trim());
+  useProject(proj,null,'Imported '+nn(RAW.length,'slides')+', '+nn(nObj,'objects')+' and '+nn(nTrig,'triggers')+' from '+file.name+(nMiss?'. '+nn(nMiss,'notes')+' in the import report':''));
+  showReport('Import report',nn(RAW.length,'slides')+', '+nn(nObj,'objects')+', '+nn(nTrig,'triggers')+', '+nn(Object.keys(proj.vars).filter(k=>k!=='score').length,'variables')+(MB>0.05?', '+MB.toFixed(1)+' MB of media':'')+'. Fonts the course used are matched by name: install them, or pick another font for each text.',txt.trim());
   return true;
 }
 
@@ -2971,7 +2972,7 @@ async function importStory(file){
   useProject(proj,null,'Imported '+imported+' slides and '+objCount+' objects from '+file.name+'. Check layout, triggers and states.');
   return true;
 }
-$('#fStory').addEventListener('change',async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; if(!$('#welcome').hidden){ if(await importStory(f)) $('#welcome').hidden=true, maybeTour(); } else { if(await guard()) importStory(f); } });
+$('#fStory').addEventListener('change',async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; if(!$('#welcome').hidden){ if(await importStory(f)){ $('#welcome').hidden=true; if($('#irep').hidden) maybeTour(); else irepAfter=maybeTour; } } else { if(await guard()) importStory(f); } });
 
 if(window.tdNative&&window.tdNative.onCloseRequest) window.tdNative.onCloseRequest(()=>{ if(!$('#ask').hidden){ $('#askSave').focus(); return new Promise(()=>{}); } return guard(true); });
 if(window.tdNative&&window.tdNative.onAppError) window.tdNative.onAppError(m=>showMsg('Something went wrong',m+'\n\nYour project is still open. Save it now, then restart Thunder Dome. Details are in error.log.'));
