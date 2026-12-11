@@ -372,6 +372,8 @@ RT.esc=esc;RT.tpl=tpl;
 var RS={he:{play:'לחץ כדי לשחק',cont:'לחץ כדי להמשיך',next:'המשך',pts:'נקודות',help:'WASD תזוזה, עכבר או חיצים ו־Q/Z מבט, Shift ריצה, Space קפיצה, C התכופפות, E שימוש, Esc שחרור',close:'סגור',use:'שימוש',pick:'הרם',sit:'שב',stand:'קום',drop:'הנח',throwH:'כוונו עם המבט, קליק או F לזריקה, E להנחה',throwTop:'קליק במקום שאליו לזרוק, E להנחה',tap:'הקש כדי לשחק',jump:'קפיצה',throwB:'זרוק',touchHelp:'ג׳ויסטיק משמאל לתזוזה, גרירה למבט',touchTop:'ג׳ויסטיק משמאל לתזוזה, הקשה לכיוון',holdThrow:'כוונו עם המבט ולחצו זרוק',rotate:'סובבו את המכשיר לתצוגה גדולה יותר',carryH:'E להנחה',crouchB:'התכופפות',runB:'ריצה',noThree:'מנוע התלת־ממד לא נטען. נדרש חיבור לאינטרנט.'},
  en:{play:'Click to play',cont:'Click to continue',next:'Continue',pts:'points',help:'WASD move, mouse or arrows and Q/Z look, Shift run, Space jump, C crouch, E use, Esc release',close:'Close',use:'Use',pick:'Pick up',sit:'Sit',stand:'Stand up',drop:'Put down',throwH:'Aim with your view, click or F to throw, E to put down',throwTop:'Click where to throw, E to put down',tap:'Tap to play',jump:'Jump',throwB:'Throw',touchHelp:'Left stick to move, drag to look',touchTop:'Left stick to move, tap to aim',holdThrow:'Aim with your view, then tap Throw',rotate:'Rotate your device for a bigger view',carryH:'E to put down',crouchB:'Crouch',runB:'Run',noThree:'The 3D engine did not load. An internet connection is required.'}};
 RT.RS=RS;
+Object.assign(RS.en,{resumeQ:'Pick up where you left off?',resumeSub:'Your progress was saved',resumeB:'Resume',startOver:'Start over',saves:'Saves',saveHere:'Save here',load:'Load',del:'Delete',empty:'Empty slot',autosave:'Autosave',slot:'Slot',saved:'Progress saved',loaded:'Save loaded',noSave:'Nothing saved in this slot yet'});
+Object.assign(RS.he,{resumeQ:'להמשיך מאיפה שעצרת?',resumeSub:'ההתקדמות שלך נשמרה',resumeB:'להמשיך',startOver:'להתחיל מהתחלה',saves:'שמירות',saveHere:'לשמור כאן',load:'לטעון',del:'למחוק',empty:'משבצת ריקה',autosave:'שמירה אוטומטית',slot:'משבצת',saved:'ההתקדמות נשמרה',loaded:'השמירה נטענה',noSave:'עוד לא נשמר כלום במשבצת הזו'});
 var EASE={smooth:'cubic-bezier(.2,.8,.2,1)',expo:'cubic-bezier(.16,1,.3,1)',spring:'cubic-bezier(.34,1.56,.64,1)',snappy:'cubic-bezier(.22,1.4,.36,1)',inout:'cubic-bezier(.65,0,.35,1)',linear:'linear'};
 var ANIM={none:null,
  fade:[{opacity:0},{opacity:1}],
@@ -491,6 +493,10 @@ var CSS='.frt{position:absolute;inset:0;overflow:hidden;background:#000;font-fam
 '.frt-x{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.4)}'+
 '.frt-prompt{position:absolute;left:50%;top:auto;bottom:84px;transform:translateX(-50%);background:rgba(10,12,14,.75);padding:7px 14px;border-radius:8px;font-size:16px;display:none;white-space:nowrap}'+
 '.frt-prompt b{background:#fff;color:#000;border-radius:4px;padding:0 7px;margin-inline-end:8px}'+
+'.frt-sv{color:#fff;width:100%;padding:26px 28px;box-sizing:border-box}.frt-sv h3{margin:0 0 6px;font-size:22px}.frt-sv p{margin:0 0 18px;opacity:.75;font-size:15px}.frt-svr{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}'+
+'.frt-svb{min-height:42px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer}.frt-svb.pri{background:#fff;color:#111;border-color:#fff}.frt-svb.ghost{background:none;border-color:transparent;opacity:.7}.frt-svb:focus-visible{outline:2px solid #ffc83d;outline-offset:2px}'+
+'.frt-svrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}.frt-svi{flex:1;min-width:0;display:grid}.frt-svi small{opacity:.65;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frt-sva{display:flex;gap:6px;flex:none}'+
+'.frt-svbtn{position:absolute;z-index:8;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,14,.7);color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(6px)}.frt-svbtn:hover{background:rgba(10,12,14,.85)}'+
 '.frt-help{position:absolute;bottom:12px;inset-inline-end:12px;background:rgba(10,12,14,.6);padding:6px 10px;border-radius:6px;font-size:13px}'+
 '.frt-lock{position:absolute;inset:0;display:none;place-items:center;background:rgba(5,7,9,.35);pointer-events:auto;cursor:pointer}'+
 '.frt-lock span{background:#fff;color:#111;padding:12px 22px;border-radius:999px;font-weight:700;font-size:18px;box-shadow:0 14px 40px rgba(0,0,0,.4)}'+
@@ -1037,21 +1043,30 @@ function World(el,sc,o){
 RT.World=World;
 
 /* ---------- SCORM ---------- */
+function pad(n,w){ n=String(n); while(n.length<w) n='0'+n; return n; }
+function sTime12(ms){ var t=Math.max(0,ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), sc=t%60; return pad(Math.min(h,9999),4)+':'+pad(m,2)+':'+pad(sc.toFixed(2),5); }
+function sTime04(ms){ var t=Math.max(0,ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), sc=Math.round((t%60)*100)/100; return 'PT'+h+'H'+m+'M'+sc+'S'; }
 function findAPI(ver){
  var key=ver==='2004'?'API_1484_11':'API';
  function scan(w){ for(var n=0;w&&n<12;n++){ try{ if(w[key]) return w[key]; }catch(e){ return null; } if(w.parent===w) break; w=w.parent; } return null; }
  var a=scan(window)||(window.opener?scan(window.opener):null); if(!a) return null;
- if(ver==='2004') return {
-  init:function(){a.Initialize('');a.SetValue('cmi.completion_status','incomplete');a.Commit('');},
-  score:function(p){a.SetValue('cmi.score.raw',String(p));a.SetValue('cmi.score.min','0');a.SetValue('cmi.score.max','100');a.SetValue('cmi.score.scaled',String(p/100));a.Commit('');},
-  finish:function(pass){a.SetValue('cmi.completion_status','completed');a.SetValue('cmi.success_status',pass?'passed':'failed');a.Commit('');},
-  end:function(){a.Terminate('');}};
- return {
-  init:function(){a.LMSInitialize('');var s=a.LMSGetValue('cmi.core.lesson_status');if(!s||s==='not attempted')a.LMSSetValue('cmi.core.lesson_status','incomplete');a.LMSCommit('');},
-  score:function(p){a.LMSSetValue('cmi.core.score.raw',String(p));a.LMSSetValue('cmi.core.score.min','0');a.LMSSetValue('cmi.core.score.max','100');a.LMSCommit('');},
-  finish:function(pass){a.LMSSetValue('cmi.core.lesson_status',pass?'passed':'failed');a.LMSCommit('');},
-  end:function(){a.LMSFinish('');}};
+ var t0=Date.now(), ended=false;
+ if(ver==='2004'){ var G=function(k){ try{ return String(a.GetValue(k)||''); }catch(e){ return ''; } }, S2=function(k,v){ try{ a.SetValue(k,String(v)); }catch(e){} };
+  return { ver:'2004', limit:64000,
+  init:function(){ a.Initialize(''); var c=G('cmi.completion_status'); if(c!=='completed') S2('cmi.completion_status','incomplete'); a.Commit(''); return {entry:G('cmi.entry'),data:G('cmi.suspend_data'),loc:G('cmi.location'),done:c==='completed'}; },
+  save:function(data,loc){ S2('cmi.suspend_data',data); S2('cmi.location',loc); S2('cmi.exit','suspend'); try{ a.Commit(''); }catch(e){} },
+  score:function(p){ S2('cmi.score.raw',p); S2('cmi.score.min',0); S2('cmi.score.max',100); S2('cmi.score.scaled',p/100); try{ a.Commit(''); }catch(e){} },
+  finish:function(pass){ S2('cmi.completion_status','completed'); S2('cmi.success_status',pass?'passed':'failed'); try{ a.Commit(''); }catch(e){} },
+  end:function(done){ if(ended) return; ended=true; S2('cmi.session_time',sTime04(Date.now()-t0)); S2('cmi.exit',done?'normal':'suspend'); try{ a.Commit(''); }catch(e){} try{ a.Terminate(''); }catch(e){} } }; }
+ var G1=function(k){ try{ return String(a.LMSGetValue(k)||''); }catch(e){ return ''; } }, S1=function(k,v){ try{ a.LMSSetValue(k,String(v)); }catch(e){} };
+ return { ver:'1.2', limit:4096,
+  init:function(){ a.LMSInitialize(''); var s=G1('cmi.core.lesson_status'); if(!s||s==='not attempted') S1('cmi.core.lesson_status','incomplete'); a.LMSCommit(''); return {entry:G1('cmi.core.entry'),data:G1('cmi.suspend_data'),loc:G1('cmi.core.lesson_location'),done:/^(completed|passed)$/.test(s)}; },
+  save:function(data,loc){ S1('cmi.suspend_data',data); S1('cmi.core.lesson_location',loc); S1('cmi.core.exit','suspend'); try{ a.LMSCommit(''); }catch(e){} },
+  score:function(p){ S1('cmi.core.score.raw',p); S1('cmi.core.score.min',0); S1('cmi.core.score.max',100); try{ a.LMSCommit(''); }catch(e){} },
+  finish:function(pass){ S1('cmi.core.lesson_status',pass?'passed':'failed'); try{ a.LMSCommit(''); }catch(e){} },
+  end:function(done){ if(ended) return; ended=true; S1('cmi.core.session_time',sTime12(Date.now()-t0)); S1('cmi.core.exit',done?'':'suspend'); try{ a.LMSCommit(''); }catch(e){} try{ a.LMSFinish(''); }catch(e){} } };
 }
+RT.sTime12=sTime12; RT.sTime04=sTime04;
 
 /* ---------- Player: story > scenes > slides > layers ---------- */
 RT.mount=function(root,P,opts){
@@ -1132,9 +1147,23 @@ RT.mount=function(root,P,opts){
   if((P.settings||{}).swipeNav&&(ev==='OnSwipeLeft'||ev==='OnSwipeRight')){ var fwdSw=lang==='en'?'OnSwipeLeft':'OnSwipeRight'; go(idx+(ev===fwdSw?1:-1)); } });
  stage.addEventListener('pointercancel',function(){ sw0=null; });
  var ro=new ResizeObserver(fit); ro.observe(root); fitReady=true; fit();
- var scorm=null; if(opts.scorm){ scorm=findAPI(opts.scorm); if(scorm){ try{scorm.init();}catch(e){scorm=null;} } }
- function onUnload(){ if(scorm){ try{scorm.end();}catch(e){} scorm=null; } }
- window.addEventListener('beforeunload',onUnload);
+ var scorm=null, lmsIn=null; if(opts.scorm){ scorm=findAPI(opts.scorm); if(scorm){ try{ lmsIn=scorm.init(); }catch(e){ scorm=null; } } }
+ var ST=P.settings||{}, SAVEMODE=scorm?'lms':(opts.persist?(ST.saves||'off'):'off'), RESUME=ST.resume||'prompt', CID=String(P.cid||P.title||'course').slice(0,80), seen={}, saveT=0;
+ var SKEY='td.saves.'+CID;
+ function readSaves(){ try{ return JSON.parse(localStorage.getItem(SKEY)||'{}')||{}; }catch(e){ return {}; } }
+ function writeSaves(o){ try{ localStorage.setItem(SKEY,JSON.stringify(o)); return true; }catch(e){ return false; } }
+ function snap(){ var sv=[]; for(var k in seen) sv.push(+k); return {v:1,i:idx,vars:vars,seen:sv,done:completed?1:0}; }
+ function persist(){ clearTimeout(saveT); saveT=0; if(dead||idx<0||SAVEMODE==='off') return; var st=snap();
+  if(SAVEMODE==='lms'){ var d=JSON.stringify(st); if(d.length>scorm.limit){ st.seen=[]; d=JSON.stringify(st); } if(d.length<=scorm.limit){ try{ scorm.save(d,String(idx)); }catch(e){} } return; }
+  var all=readSaves(); st.at=Date.now(); st.name=slide&&slide.name||''; all.auto=st; writeSaves(all); }
+ function persistSoon(){ if(SAVEMODE==='off') return; clearTimeout(saveT); saveT=setTimeout(persist,700); }
+ function applyState(st){ if(!st||typeof st!=='object') return false; vars=Object.assign({score:0},clone(P.vars),st.vars||{}); completed=!!st.done; seen={}; (st.seen||[]).forEach(function(k){ seen[k]=1; }); if(opts.onVars) opts.onVars(vars);
+  var to=Math.max(0,Math.min(FLAT.length-1,+st.i||0)); go(to); Object.keys(els).length; setVar('score',vars.score); return true; }
+ function savedState(){ if(SAVEMODE==='lms'){ if(!lmsIn||!lmsIn.data) return null; try{ var st=JSON.parse(lmsIn.data); if(st&&st.v) return st; }catch(e){} if(lmsIn.loc!==''&&!isNaN(+lmsIn.loc)) return {v:1,i:+lmsIn.loc,vars:{}}; return null; }
+  if(SAVEMODE==='off') return null; var a=readSaves().auto; return a&&a.v?a:null; }
+ function onUnload(){ if(scorm){ try{ persist(); scorm.end(completed); }catch(e){} scorm=null; } else persist(); }
+ window.addEventListener('pagehide',onUnload); window.addEventListener('beforeunload',onUnload);
+ document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') persist(); });
  function log(m){ if(opts.onLog) opts.onLog(m); }
  function layers(){ return slide.layers||[]; }
  function allObjs(){ var a=[]; layers().forEach(function(l){ a=a.concat(l.objects||[]); }); return a; }
@@ -1166,7 +1195,7 @@ RT.mount=function(root,P,opts){
    else { var n=document.createElement('div'); n.className='frt-help'; n.style.cssText='top:12px;bottom:auto'; n.textContent=S.noThree; hud.appendChild(n); }
   }
   layers().forEach(function(ly,li){ var d=document.createElement('div'); d.className='frt-ly'; d.dataset.ly=ly.id; layer.appendChild(d); lyEls[ly.id]=d; buildLayer(ly,li===0||!!ly.visible); });
-  fit(); fire(slide,'OnStart'); if(opts.onSlide) opts.onSlide(i);
+  fit(); seen[i]=1; fire(slide,'OnStart'); if(opts.onSlide) opts.onSlide(i); persistSoon(); if(savesBtn) placeSavesBtn();
  }
  function fire(src,ev){
   var outs=(src.outputs||[]).filter(function(x){return x.event===ev;});
@@ -1179,7 +1208,7 @@ RT.mount=function(root,P,opts){
   Object.keys(els).forEach(function(id){ var o=null; objs.forEach(function(x){ if(x.id===id) o=x; }); if(!o) return;
    if(o.kind==='text'||o.kind==='button') RT.setText(els[id],o,vars); else { var c=RT.components[o.kind]; if(c&&c.update) try{c.update(els[id],o,{vars:vars,lang:lang});}catch(e){} } });
   if(k==='score'&&scorm){ try{ scorm.score(pct()); }catch(e){} }
-  if(opts.onVars) opts.onVars(vars);
+  if(opts.onVars) opts.onVars(vars); persistSoon();
  }
  function pct(){ var m=+((P.settings||{}).maxScore)||100; return Math.max(0,Math.min(100,Math.round((+vars.score||0)/m*100))); }
  function placeToasts(){ try{ var R=root.getBoundingClientRect(); if(!R.height) return; var cx=R.left+R.width/2, half=Math.min(240,R.width*.4), top=16;
@@ -1199,6 +1228,7 @@ RT.mount=function(root,P,opts){
  function complete(){ if(completed) return; completed=true;
   var St=P.settings||{}, max=+St.maxScore||100, pass=(+vars.score||0)>=(+St.passScore||0);
   if(scorm){ try{ scorm.score(pct()); scorm.finish(pass); }catch(e){} }
+  persistSoon();
   log('COMPLETE score='+vars.score+'/'+max+' '+(pass?'passed':'failed'));
   if(opts.onComplete) opts.onComplete({score:vars.score,pass:pass});
  }
@@ -1257,10 +1287,45 @@ RT.mount=function(root,P,opts){
    case 'FreezePlayer': if(world&&world.freeze) world.freeze(true); break;
    case 'UnfreezePlayer': if(world&&world.freeze) world.freeze(false); break;
    case 'Complete': complete(); break;
-   case 'Restart': vars=Object.assign({score:0},clone(P.vars)); completed=false; if(opts.onVars) opts.onVars(vars); go(0); break;
+   case 'Restart': vars=Object.assign({score:0},clone(P.vars)); completed=false; seen={}; if(opts.onVars) opts.onVars(vars); go(0); break;
+   case 'SaveGame': if(SAVEMODE==='slots') saveSlot(Math.max(1,Math.min(3,+p||1))); else persist(); break;
+   case 'LoadGame': if(SAVEMODE==='slots') loadSlot(Math.max(1,Math.min(3,+p||1))); break;
+   case 'OpenSaves': openSaves(); break;
   }
  }
+ var savesBtn=null;
+ function fmtAt(t){ try{ return new Date(t).toLocaleString(lang==='he'?'he-IL':undefined,{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return ''; } }
+ function modalCard(build){ if(world) world.unlock(); modal.classList.add('on'); card.innerHTML=''; var d=document.createElement('div'); d.className='frt-sv'; build(d); card.appendChild(d);
+  if(card.animate&&!reduce) card.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE.spring}); var f=d.querySelector('button'); if(f) try{ f.focus(); }catch(e){} }
+ function btn(txt,cls,fn){ var b=document.createElement('button'); b.type='button'; b.className='frt-svb'+(cls?' '+cls:''); b.textContent=txt; b.onclick=fn; return b; }
+ function askResume(st){ modalCard(function(d){
+   var h=document.createElement('h3'); h.textContent=S.resumeQ; var p=document.createElement('p'); var nm=FLAT[+st.i]&&FLAT[+st.i].name||''; p.textContent=S.resumeSub+(nm?': '+nm:'')+(st.at?' · '+fmtAt(st.at):'');
+   var r=document.createElement('div'); r.className='frt-svr'; r.appendChild(btn(S.startOver,'',function(){ closeModal(); persist(); })); r.appendChild(btn(S.resumeB,'pri',function(){ closeModal(); applyState(st); }));
+   d.appendChild(h); d.appendChild(p); d.appendChild(r); }); }
+ function saveSlot(n){ if(SAVEMODE!=='slots') return; var all=readSaves(), st=snap(); st.at=Date.now(); st.name=slide&&slide.name||''; all['s'+n]=st; if(writeSaves(all)) toast(S.saved); }
+ function loadSlot(n){ if(SAVEMODE!=='slots') return; var st=n==='auto'?readSaves().auto:readSaves()['s'+n]; if(!st){ toast(S.noSave); return; } closeModal(); applyState(st); toast(S.loaded); }
+ function openSaves(){ if(SAVEMODE!=='slots') return; modalCard(function(d){
+   var h=document.createElement('h3'); h.textContent=S.saves; d.appendChild(h); var all=readSaves();
+   ['auto',1,2,3].forEach(function(n){ var st=n==='auto'?all.auto:all['s'+n], row=document.createElement('div'); row.className='frt-svrow';
+    var info=document.createElement('div'); info.className='frt-svi'; var b=document.createElement('b'); b.textContent=n==='auto'?S.autosave:S.slot+' '+n; var sm=document.createElement('small');
+    sm.textContent=st?((FLAT[+st.i]&&FLAT[+st.i].name||st.name||'')+' · '+fmtAt(st.at)+' · '+(+((st.vars||{}).score)||0)+' '+S.pts):S.empty; info.appendChild(b); info.appendChild(sm); row.appendChild(info);
+    var acts=document.createElement('div'); acts.className='frt-sva';
+    if(n!=='auto') acts.appendChild(btn(S.saveHere,'',function(){ saveSlot(n); openSaves(); }));
+    if(st) acts.appendChild(btn(S.load,'pri',function(){ loadSlot(n); }));
+    if(st&&n!=='auto') acts.appendChild(btn(S.del,'ghost',function(){ var a2=readSaves(); delete a2['s'+n]; writeSaves(a2); openSaves(); }));
+    row.appendChild(acts); d.appendChild(row); });
+   var x=document.createElement('button'); x.type='button'; x.className='frt-close'; x.textContent=S.close; x.onclick=closeModal; d.appendChild(x); }); }
+ function placeSavesBtn(){ var c=ST.savesBtn||'bl'; if(c==='none'){ savesBtn.style.display='none'; return; } savesBtn.style.display='';
+  savesBtn.style.top=c[0]==='t'?'12px':'auto'; savesBtn.style.bottom=c[0]==='b'?'calc(12px + env(safe-area-inset-bottom))':'auto'; savesBtn.style.left=c[1]==='l'?'12px':'auto'; savesBtn.style.right=c[1]==='r'?'12px':'auto';
+  if(slide&&slide.type==='world'&&c[0]==='b') savesBtn.style.bottom='calc(56px + env(safe-area-inset-bottom))'; }
+ if(SAVEMODE==='slots'){ savesBtn=document.createElement('button'); savesBtn.type='button'; savesBtn.className='frt-svbtn'; savesBtn.setAttribute('aria-label',S.saves);
+  savesBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span></span>'; savesBtn.lastChild.textContent=S.saves;
+  savesBtn.onclick=openSaves; uiEl.appendChild(savesBtn); placeSavesBtn(); }
+ var resumeState=(opts.start==null)?savedState():null;
  go(Math.max(0,Math.min(FLAT.length-1,+opts.start||0)));
+ var INITV=JSON.stringify(Object.assign({score:0},clone(P.vars))), moved=function(st){ return +st.i>0||JSON.stringify(Object.assign({score:0},clone(P.vars),st.vars||{}))!==INITV; };
+ if(resumeState&&!resumeState.done&&moved(resumeState)){ if(RESUME==='always') applyState(resumeState); else if(RESUME==='prompt') askResume(resumeState); }
+ else if(resumeState&&resumeState.done&&RESUME!=='never'){ vars=Object.assign({score:0},clone(P.vars),resumeState.vars||{}); completed=true; setVar('score',vars.score); }
  return {go:go,get vars(){return vars;},destroy:function(){ dead=true; clearSlide(); ro.disconnect(); window.removeEventListener('beforeunload',onUnload); window.removeEventListener('keydown',dlgKeys); onUnload(); root.innerHTML=''; }};
 };
 window.ForgeRT=RT; window.Forge=RT; window.TD=RT;
@@ -1303,8 +1368,8 @@ exH:'Publish the course',exP:'One file that runs in any browser, or a package th
 exPrep:'Preparing {0}…',exSaved:'Saved: {0}',exCancel:'Save cancelled.',exBusy:'A save dialog is already open. Try again in a moment.',exCopy:'Downloads are not available in this view. Copy the content and save it as {0}:',copyB:'Copy',copied:'Copied',exZipNo:'zip downloads are not available in this view. Open the studio in the desktop app.',exNoZip:'The zip library did not load.',exPack:'Packing SCORM {0}…',exFail:'Packing failed.',no3d:'The 3D engine did not load. Check your connection and reload.',
 k_text:'Text',k_button:'Button',k_shape:'Shape',k_quiz:'Question',k_image:'Image',k_meter:'Score meter',k_box:'Box',k_cylinder:'Cylinder',k_sphere:'Sphere',k_trigger:'Trigger zone',k_pickup:'Pickup',k_npc:'Character',k_hazard:'Hazard',k_label:'Sign',k_spawn:'Player start',k_timer:'Timer',
 e_OnClick:'On click',e_OnCorrect:'Correct answer',e_OnWrong:'Wrong answer',e_OnStart:'Slide starts',e_OnTrigger:'Enter / collect',e_OnUse:'Use (E)',e_OnAllPickups:'All pickups collected',e_OnPickUp:'Picked up',e_OnCursorEnd:'Cursor movie ends',e_OnVideoEnd:'Video ends',w_OnCursorEnd:'When the cursor movie {0} ends',w_OnVideoEnd:'When the video {0} ends',k_video:'Video',k_cursor:'Cursor movie',e_OnThrow:'Thrown',e_OnSit:'Sat on',e_OnObjectEnter:'Object lands inside',e_OnDrop:'Put down',e_OnLand:'Lands after a throw',e_OnHit:'Hit by a thrown object',e_OnStand:'Player stands up',w_OnPickUp:'When the player picks up {0}',w_OnDrop:'When the player puts down {0}',w_OnLand:'When {0} lands after a throw',w_OnHit:'When a thrown object hits {0}',w_OnStand:'When the player stands up from {0}',w_OnThrow:'When the player throws {0}',w_OnSit:'When the player sits on {0}',w_OnObjectEnter:'When a thrown or pushed object lands in {0}',e_OnTimeUp:'Time is up',
-i_Show:'Show',i_Hide:'Hide',i_ShowLayer:'Show layer',i_HideLayer:'Hide layer',i_PlayAnim:'Play animation',i_AskQuiz:'Ask question',i_Kill:'Remove',i_NextSlide:'Next slide',i_PrevSlide:'Previous slide',i_GoToSlide:'Jump to slide',i_GoToScene:'Jump to scene',i_AddScore:'Add score',i_SetVar:'Set variable',i_ShowMessage:'Show message',i_Complete:'Complete course',i_Restart:'Restart course',i_GiveItem:'Put object in player\'s hand',i_DropItem:'Make player put down',i_ResetObject:'Reset object position',i_MovePlayer:'Move player to',i_FreezePlayer:'Freeze player',i_UnfreezePlayer:'Unfreeze player',
-a_Show:'Show {0}',a_Hide:'Hide {0}',a_ShowLayer:'Show layer {0}',a_HideLayer:'Hide layer {0}',a_PlayAnim:'Play the animation of {0}',a_AskQuiz:'Ask the question of {0}',a_Kill:'Remove {0}',a_NextSlide:'Jump to next slide',a_PrevSlide:'Jump to previous slide',a_GoToSlide:'Jump to slide {1}',a_GoToScene:'Jump to scene {1}',a_AddScore:'Add {1} to score',a_SetVar:'Set {1}',a_ShowMessage:'Show message: {1}',a_Complete:'Complete course and report score',a_Restart:'Restart the course',a_GiveItem:'Put {0} in the player\'s hand',a_DropItem:'Make the player put down what they hold',a_ResetObject:'Return {0} to where it started',a_MovePlayer:'Move the player to {0}',a_FreezePlayer:'Freeze the player in place',a_UnfreezePlayer:'Let the player move again',
+i_Show:'Show',i_Hide:'Hide',i_ShowLayer:'Show layer',i_HideLayer:'Hide layer',i_PlayAnim:'Play animation',i_AskQuiz:'Ask question',i_Kill:'Remove',i_NextSlide:'Next slide',i_PrevSlide:'Previous slide',i_GoToSlide:'Jump to slide',i_GoToScene:'Jump to scene',i_AddScore:'Add score',i_SetVar:'Set variable',i_ShowMessage:'Show message',i_Complete:'Complete course',i_Restart:'Restart course',i_SaveGame:'Save progress',i_LoadGame:'Load a save',i_OpenSaves:'Open saves menu',i_GiveItem:'Put object in player\'s hand',i_DropItem:'Make player put down',i_ResetObject:'Reset object position',i_MovePlayer:'Move player to',i_FreezePlayer:'Freeze player',i_UnfreezePlayer:'Unfreeze player',
+a_Show:'Show {0}',a_Hide:'Hide {0}',a_ShowLayer:'Show layer {0}',a_HideLayer:'Hide layer {0}',a_PlayAnim:'Play the animation of {0}',a_AskQuiz:'Ask the question of {0}',a_Kill:'Remove {0}',a_NextSlide:'Jump to next slide',a_PrevSlide:'Jump to previous slide',a_GoToSlide:'Jump to slide {1}',a_GoToScene:'Jump to scene {1}',a_AddScore:'Add {1} to score',a_SetVar:'Set {1}',a_ShowMessage:'Show message: {1}',a_Complete:'Complete course and report score',a_Restart:'Restart the course',a_SaveGame:'Save progress to slot {1}',a_LoadGame:'Load save slot {1}',a_OpenSaves:'Open the saves menu',a_GiveItem:'Put {0} in the player\'s hand',a_DropItem:'Make the player put down what they hold',a_ResetObject:'Return {0} to where it started',a_MovePlayer:'Move the player to {0}',a_FreezePlayer:'Freeze the player in place',a_UnfreezePlayer:'Let the player move again',
 w_OnClick:'When the user clicks {0}',w_OnCorrect:'When {0} is answered correctly',w_OnWrong:'When {0} is answered wrong',w_OnStart:'When the slide starts',w_OnTrigger:'When the player enters {0}',w_OnTriggerP:'When the player collects {0}',w_OnUse:'When the player presses E at {0}',w_OnAllPickups:'When all pickups are collected',w_OnTimeUp:'When {0} runs out',
 ph_AddScore:'10',ph_SetVar:'name=value',ph_ShowMessage:'Text, can use {score}',
 an_none:'None',an_fade:'Fade',an_slideUp:'From below',an_slideDown:'From above',an_slideLeft:'From right',an_slideRight:'From left',an_pop:'Pop',an_zoom:'Zoom',an_blur:'Focus',an_flip:'Flip',an_wipe:'Wipe',an_riseBlur:'Rise',an_springUp:'Spring',an_elastic:'Elastic',an_drop:'Drop',an_maskUp:'Reveal',an_maskSide:'Sweep',an_skewIn:'Skew',an_swing3d:'Swing',an_unfold:'Unfold',an_tilt:'Tilt',an_words:'Word by word',an_letters:'Letter by letter',e_OnSwipeLeft:'Swipe left',e_OnSwipeRight:'Swipe right',e_OnSwipeUp:'Swipe up',e_OnSwipeDown:'Swipe down',w_OnSwipeLeft:'When the learner swipes left',w_OnSwipeRight:'When the learner swipes right',w_OnSwipeUp:'When the learner swipes up',w_OnSwipeDown:'When the learner swipes down',
@@ -1450,7 +1515,7 @@ function load(){ try{ let s=localStorage.getItem(KEY); if(s) return migrate(JSON
 const loaded=load();
 var FILE=null, dirty=false; try{ const f=JSON.parse(localStorage.getItem('forge.file')||'null'); if(f&&loaded) FILE={name:f.name,path:f.path||null}; dirty=!!loaded&&localStorage.getItem('forge.dirty')!=='0'&&!!f; }catch(e){}
 var cursorPick=null;
-let P=loaded||demo(lang), si=0, li=0, ly=0, sel=null, selType=null, view='world', mode='nodes', rtab='home', stab='trig', editTrig=null, undo=[], redo=[], pend=null, stageScale=1, editWorld=null, t3=0, tlT=5, opened=new Set(), closed=new Set(), dragKey=null;
+let P=loaded||demo(lang); if(!P.cid) P.cid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); let si=0, li=0, ly=0, sel=null, selType=null, view='world', mode='nodes', rtab='home', stab='trig', editTrig=null, undo=[], redo=[], pend=null, stageScale=1, editWorld=null, t3=0, tlT=5, opened=new Set(), closed=new Set(), dragKey=null;
 const stage=$('#stage'), stageWrap=$('#stageWrap'), worldWrap=$('#worldWrap'), map=$('#map'), v3d=$('#v3d'), tl=$('#tl'), sb=$('#sb'), lyList=$('#lyList'), rbody=$('#rbody');
 const SC=()=>P.scenes[si], SL=()=>SC().slides[li], LY=()=>SL().layers[ly]||SL().layers[0];
 const isW=()=>SL().type==='world';
@@ -1895,7 +1960,7 @@ function evList(it,type){
   if(it.dialog) l=l.concat(['OnDialogEnd','OnCorrect','OnWrong']);
   if(c&&c.events) l=l.concat(c.events); return l.filter((x,i)=>l.indexOf(x)===i);
 }
-const INPUTS=['Show','Hide','ShowLayer','HideLayer','PlayAnim','AskQuiz','StartDialog','Kill','NextSlide','PrevSlide','GoToSlide','GoToScene','AddScore','SetVar','ShowMessage','Complete','Restart','GiveItem','DropItem','ResetObject','MovePlayer','FreezePlayer','UnfreezePlayer'];
+const INPUTS=['Show','Hide','ShowLayer','HideLayer','PlayAnim','AskQuiz','StartDialog','Kill','NextSlide','PrevSlide','GoToSlide','GoToScene','AddScore','SetVar','ShowMessage','Complete','Restart','SaveGame','LoadGame','OpenSaves','GiveItem','DropItem','ResetObject','MovePlayer','FreezePlayer','UnfreezePlayer'];
 const INPUTS3D=['GiveItem','DropItem','ResetObject','MovePlayer','FreezePlayer','UnfreezePlayer'];
 const NEEDT={Show:1,Hide:1,ShowLayer:'ly',HideLayer:'ly',PlayAnim:1,AskQuiz:1,StartDialog:1,Kill:1,GiveItem:'ent',ResetObject:'ent',MovePlayer:'ent'};
 function targetOpts(input){ const s=SL(); let o=[['!self',t('selfT')]];
@@ -1919,6 +1984,7 @@ function trigEditor(own,o,i,src,type){
   if(o.input==='GoToSlide') param=selF(t('f_val'),pre+'param',o.param,[['',t('choose')]].concat(allSlides().map(a=>[a.s.id,a.label+' '+a.s.name])),`data-own="${esc(own)}"`);
   else if(o.input==='GoToScene') param=selF(t('f_val'),pre+'param',o.param,[['',t('choose')]].concat(P.scenes.map((s,j)=>[s.id,(j+1)+'. '+s.name])),`data-own="${esc(own)}"`);
   else if(['AddScore','SetVar','ShowMessage'].includes(o.input)) param=fld(t('f_val'),pre+'param',o.param,'text',`data-own="${esc(own)}" placeholder="${esc(t('ph_'+o.input))}"`);
+  else if(['SaveGame','LoadGame'].includes(o.input)) param=selF('Slot',pre+'param',String(o.param||'1'),[['1','Slot 1'],['2','Slot 2'],['3','Slot 3']],`data-own="${esc(own)}"`);
   return `<div class="ted">${selF(t('f_action'),pre+'input',o.input,INPUTS.filter(x=>SL().type==='world'||INPUTS3D.indexOf(x)<0).map(x=>[x,t('i_'+x)]),`data-own="${esc(own)}" data-re="1"`)}
   ${need?selF(t('f_on'),pre+'target',o.target,[['',t('choose')]].concat(targetOpts(o.input)),`data-own="${esc(own)}" data-re="1"`):''}
   ${selF(t('f_when'),pre+'event',o.event,evs.map(e=>[e,t('e_'+e)]),`data-own="${esc(own)}" data-re="1"`)}
@@ -2016,7 +2082,7 @@ function renderProps(){
     h+=`<div class="ih"><span class="tag">${t('sceneH')}</span><b dir="auto">${esc(sc.name)}</b></div>${fld(t('name'),'name',sc.name)}<p class="note">${t('sceneNote')}</p>`;
   } else if(selType==='root'){
     const n=allSlides().reduce((a,x)=>a+x.s.layers.reduce((b,L)=>b+L.objects.length,0)+((x.s.world||{}).entities||[]).length,0);
-    h+=`<div class="ih"><b>${t('projH')}</b></div>${fld(t('courseTitle'),'title',P.title)}${selF(t('playerLang'),'settings.lang',P.settings.lang||'en',[['en','Left to right'],['he','Right to left']],'data-re="1"')}${selF('Slide transition','settings.trans',P.settings.trans||'fade',[['fade','Fade'],['push','Push'],['zoom','Zoom'],['none','None']])}${fld('Swipe between slides on touch screens','settings.swipeNav',!!P.settings.swipeNav,'check')}${selF('On phones','settings.phoneLayout',P.settings.phoneLayout||'auto',[['auto','Fit both: reflow upright, fill sideways'],['rotate','Always sideways'],['fit','Keep the designed layout']])}${selF('Stage size','settings.sizeKey',P.settings.sizeKey||'desktop',Object.entries(SIZES).map(([k,v])=>[k,v.label+' '+v.ratio+', '+v.w+'×'+v.h]),'data-re="1"')}
+    h+=`<div class="ih"><b>${t('projH')}</b></div>${fld(t('courseTitle'),'title',P.title)}${selF(t('playerLang'),'settings.lang',P.settings.lang||'en',[['en','Left to right'],['he','Right to left']],'data-re="1"')}${selF('Slide transition','settings.trans',P.settings.trans||'fade',[['fade','Fade'],['push','Push'],['zoom','Zoom'],['none','None']])}${fld('Swipe between slides on touch screens','settings.swipeNav',!!P.settings.swipeNav,'check')}<div class="sh" style="margin-top:12px">Progress</div>${selF('When a learner comes back','settings.resume',P.settings.resume||'prompt',[['prompt','Ask to resume'],['always','Resume automatically'],['never','Always start over']])}${selF('Save progress without an LMS','settings.saves',P.settings.saves||'off',[['off','Off'],['auto','Save automatically in the browser'],['slots','Save slots, like a game']],'data-re="1"')}${(P.settings.saves==='slots')?selF('Saves button','settings.savesBtn',P.settings.savesBtn||'bl',[['bl','Bottom left'],['br','Bottom right'],['tl','Top left'],['tr','Top right'],['none','Hidden, I add my own with triggers']]):''}<p class="note">In an LMS, the course always saves where the learner stopped, their variables and their time, through SCORM. Without an LMS, saving is off unless you turn it on here. Saves stay in the learner's browser.</p>${selF('On phones','settings.phoneLayout',P.settings.phoneLayout||'auto',[['auto','Fit both: reflow upright, fill sideways'],['rotate','Always sideways'],['fit','Keep the designed layout']])}${selF('Stage size','settings.sizeKey',P.settings.sizeKey||'desktop',Object.entries(SIZES).map(([k,v])=>[k,v.label+' '+v.ratio+', '+v.w+'×'+v.h]),'data-re="1"')}
     <div class="sec"><div class="sh">${t('scoreH')} <span>${t('scoreSub')}</span></div><div class="fr">${fld(t('pass'),'settings.passScore',P.settings.passScore,'num')}${fld(t('maxS'),'settings.maxScore',P.settings.maxScore,'num')}</div><p class="note">${t('completeNote')}</p></div>
     <div class="sec"><div class="sh">${t('varsH')} <span>${t('varsSub')}</span></div>${Object.keys(P.vars||{}).map(k=>`<div class="vr"><input data-vname="${esc(k)}" value="${esc(k)}" ${k==='score'?'disabled':''} dir="ltr"><input data-k="vars.${esc(k)}" value="${esc(P.vars[k])}" dir="ltr">${k==='score'?'<span></span>':`<button class="x" data-act="delvar" data-v="${esc(k)}">✕</button>`}</div>`).join('')}<button class="btn sm" data-act="addvar">${t('addVar')}</button></div>
     <p class="note">${t('stats',P.scenes.length,allSlides().length,n)}</p>`;
@@ -2255,7 +2321,7 @@ function buildHTML(scorm,lib){
   return '<!DOCTYPE html>\n<html lang="'+L+'" dir="'+(L==='en'?'ltr':'rtl')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>'+esc(P.title)+'</title>'+
     '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">'+
     '<script src="'+THREE_URL+'"><\/script>'+(needLoaders?'<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"><\/script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"><\/script>':'')+'<style>'+FONTCSS+'html,body{margin:0;height:100%;background:#000}html,body{overscroll-behavior:none}#app{position:fixed;inset:0;height:100dvh;touch-action:manipulation}</style></head><body><div id="app"></div>'+
-    '<script>'+rt+'<\/script><script>ForgeRT.LIBDATA='+JSON.stringify(lib)+';ForgeRT.mount(document.getElementById("app"),'+data+',{scorm:'+(scorm?'"'+scorm+'"':'null')+'});<\/script></body></html>';
+    '<script>'+rt+'<\/script><script>ForgeRT.LIBDATA='+JSON.stringify(lib)+';ForgeRT.mount(document.getElementById("app"),'+data+',{persist:true,scorm:'+(scorm?'"'+scorm+'"':'null')+'});<\/script></body></html>';
 }
 function manifest(ver){
   const id='tdome_'+Date.now().toString(36), ti=esc(P.title||'Thunder Dome'), mastery=Math.round((+P.settings.passScore||0)/(+P.settings.maxScore||100)*100);
@@ -2369,7 +2435,7 @@ async function guard(quit){ if(!dirty) return true; const a=await askSave(quit);
 
 /* load a project into the editor */
 function useProject(p,file,msg){
-  P=p; P.settings=Object.assign({passScore:0,maxScore:100,lang:'en'},P.settings); P.vars=P.vars||{score:0};
+  P=p; P.settings=Object.assign({passScore:0,maxScore:100,lang:'en'},P.settings); P.vars=P.vars||{score:0}; if(!P.cid) P.cid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   FILE=file; undo=[]; redo=[]; goSlide(0,0); mode='nodes'; sel='root'; selType='root'; focusSc=null; gFitted=false;
   (P.mods||[]).forEach(m=>{ try{ (new Function('Forge','TD',m.code))(RT,RT); }catch(e){} });
   try{ localStorage.setItem(KEY,JSON.stringify(P)); }catch(e){}
