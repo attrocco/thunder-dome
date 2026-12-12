@@ -57,6 +57,8 @@ Section "Install"
   fresh:
   SetOutPath "$INSTDIR"
   File /r "dist\win-unpacked\*"
+  File "build\icon.ico"
+  File "build\doc.ico"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateDirectory "$SMPROGRAMS\${APPNAME}"
   CreateShortcut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\icon.ico"
@@ -76,6 +78,7 @@ Section "Install"
   WriteRegStr HKCU "Software\Classes\ThunderDome.Project\DefaultIcon" "" "$INSTDIR\doc.ico"
   WriteRegStr HKCU "Software\Classes\ThunderDome.Project\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, i 0, i 0)'
+  nsExec::Exec 'ie4uinit.exe -show'
 SectionEnd
 
 Section "Uninstall"
