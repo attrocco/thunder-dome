@@ -1,6 +1,6 @@
 {
   "name": "thunder-dome",
-  "version": "1.0.0-alpha",
+  "version": "1.1.0-alpha",
   "description": "Free, open source studio for courses that play like games",
   "main": "src/main.js",
   "scripts": {

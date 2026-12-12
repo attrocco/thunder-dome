@@ -1,7 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
 !define APPNAME "Thunder Dome"
-!define VERSION "1.0.0-alpha"
+!define VERSION "1.1.0-alpha"
 !define EXE "Thunder Dome.exe"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\ThunderDome"
 Name "${APPNAME}"
@@ -10,7 +10,7 @@ InstallDir "$LOCALAPPDATA\Programs\${APPNAME}"
 InstallDirRegKey HKCU "Software\ThunderDome" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "FileDescription" "${APPNAME} installer"
 VIAddVersionKey "FileVersion" "${VERSION}"
