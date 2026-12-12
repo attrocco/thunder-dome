@@ -52,7 +52,9 @@ button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!im
 .fmenu span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fmenu kbd{font:12px Poppins,sans-serif;color:var(--mu)}.fmenu hr{border:0;border-top:1px solid var(--ln);margin:5px 4px}.fmh{font-size:11.5px;color:var(--mu);padding:6px 10px 2px}
 .fileinfo{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);max-width:240px;min-width:0}.fileinfo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fileinfo i{font-style:normal;font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--pn2);border:1px solid var(--ln);color:var(--ink)}
 .fd{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:color-mix(in srgb,#0b0e13 45%,transparent)}.fd[hidden]{display:none}
-.fdc{width:min(720px,94vw);box-sizing:border-box;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 70px -20px #0007}.fdc.ask{width:min(440px,94vw)}.askh{display:flex;align-items:center;gap:12px}.aski{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#ffc83d;background:color-mix(in srgb,#ffc83d 14%,transparent)}.aski.bad{color:#ff6b6b;background:color-mix(in srgb,#ff6b6b 14%,transparent)}.aski.okk{color:#3ddc84;background:color-mix(in srgb,#3ddc84 14%,transparent)}
+.fdc{width:min(720px,94vw);box-sizing:border-box;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 70px -20px #0007}.fdc.ask{width:min(440px,94vw)}.askh{display:flex;align-items:center;gap:12px}.aski{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#ffc83d;background:color-mix(in srgb,#ffc83d 14%,transparent)}.aski.bad{color:#ff6b6b;background:color-mix(in srgb,#ff6b6b 14%,transparent)}.ib{width:32px;padding:0;justify-content:center}.ib svg{flex:none}
+.nwc{width:min(620px,94vw)}.nwmk{flex:none;border-radius:10px}.nwb{max-height:min(60vh,520px);overflow:auto;margin:0 -4px;padding:0 4px}.nwb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.nwv{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px}.nwv b{font-size:17px;font-weight:700}.nwv span{font-size:12.5px;color:var(--mu)}.nwv~.nwv{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln)}.nwb h3{font-size:13px;font-weight:600;margin:16px 0 6px;color:var(--acc)}.nwb ul{margin:0;padding-inline-start:18px;display:grid;gap:5px}.nwb li{font-size:13.5px;line-height:1.5}
+.aski.okk{color:#3ddc84;background:color-mix(in srgb,#3ddc84 14%,transparent)}
 .irep{margin:0;max-height:min(52vh,460px);overflow:auto;white-space:pre-wrap;word-break:break-word;font:13px/1.55 Poppins,Rubik,system-ui,sans-serif;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;unicode-bidi:plaintext}.fd .fdc.ask{animation:askIn .22s cubic-bezier(.2,.9,.3,1.2)}@keyframes askIn{from{opacity:0;transform:translateY(10px) scale(.97)}}@media (prefers-reduced-motion:reduce){.fd .fdc.ask{animation:none}}.fdc h2{margin:0;font-size:17px}.fdc .note{margin:0}
 .fdbrowse{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;height:340px}.fdbrowse[hidden]{display:none}.fdplaces{display:flex;flex-direction:column;gap:2px}
 .fdplaces button{all:unset;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:13px}.fdplaces button:hover,.fdplaces button:focus-visible{background:var(--accs)}
@@ -65,13 +67,13 @@ button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!im
 <body>
 <div id="boot" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:999;background:#12161d;color:#e6e9ef;display:grid;place-items:center;font-family:Poppins,Rubik,system-ui,sans-serif">
 <div style="width:300px;display:flex;flex-direction:column;align-items:center;gap:14px">
-<svg width="64" height="64" viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 26a13.5 13.5 0 0 1 27 0z" fill="#e6e9ef"/><rect x="2.5" y="27.6" width="27" height="1.8" rx=".9" fill="#e6e9ef"/><path d="M19.6 8 11 19.4h5.3L13 30l9-12.6h-5.4L20.4 8z" fill="#12161d"/></svg>
-<div style="font-size:24px;font-weight:600">Thunder Dome</div><div style="font-size:12px;color:#8c96a6;margin-top:-8px">Version 1.0.0 alpha</div>
+<svg class="mk ld" width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><rect class="sq" x="2" y="2" width="60" height="60" rx="15" fill="#2E4CF0"/><path class="dome" d="M13 37A19 19 0 0 1 51 37Z" fill="#fff"/><rect class="bar" x="13" y="41" width="38" height="3.4" rx="1.7" fill="#fff"/><circle class="ring" cx="33" cy="28" r="6" fill="none" stroke="#fff" stroke-width="2" opacity="0"/><path class="bolt" d="M37 15L26 31H32.5L29 42L41 26H34.5Z" fill="#2E4CF0" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/></svg>
+<div style="font-size:24px;font-weight:800;letter-spacing:-.01em">Thunder Dome</div><div style="font-size:12px;color:#8c96a6;margin-top:-8px">Version 1.1.0 alpha</div>
 <div id="bootMsg" style="font-size:13px;color:#aab3c2;min-height:18px;text-align:center">Loading the studio</div>
-<div style="width:100%;height:4px;border-radius:4px;background:#232a35;overflow:hidden;position:relative"><i id="bootBar" style="position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,rgba(112,136,255,0),#7088ff,rgba(112,136,255,0));animation:bootsw 1.3s ease-in-out infinite"></i></div>
+
 </div>
-<style>@keyframes bootsw{from{left:-30%}to{left:100%}}@media (prefers-reduced-motion:reduce){#bootBar{animation:none!important;left:0;width:100%!important}}</style>
-<script>window.addEventListener('error',function(e){ var b=document.getElementById('boot'); if(!b) return; document.getElementById('bootMsg').textContent='Thunder Dome could not start: '+(e.message||'unknown error'); document.getElementById('bootMsg').style.color='#ffb4ad'; document.getElementById('bootBar').style.display='none'; });</script>
+<style>#boot .mk{display:block;overflow:visible}#boot .mk .sq,.mk .bar,.mk .ring,.mk .bolt{transform-box:fill-box;transform-origin:50% 50%}#boot .mk .dome{transform-box:fill-box;transform-origin:50% 100%}#boot .mk .bolt{transform-origin:50% 0}@media (prefers-reduced-motion:no-preference){.mk.ld{animation:ldAll 2.6s linear infinite}.mk.ld .sq{animation:ldSq 2.6s linear infinite}.mk.ld .dome{animation:ldDome 2.6s linear infinite}.mk.ld .bar{animation:ldBar 2.6s linear infinite}.mk.ld .bolt{animation:ldBolt 2.6s linear infinite}.mk.ld .ring{animation:ldRing 2.6s linear infinite}}@keyframes ldAll{0%,48%{transform:translate(0,0);opacity:1}50%{transform:translate(-3px,2px)}52%{transform:translate(3px,-2px)}54%{transform:translate(-2px,-1px)}56%{transform:translate(2px,1px)}58%,90%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}@keyframes ldSq{0%{transform:scale(0) rotate(-14deg);opacity:0;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}25%,100%{transform:scale(1) rotate(0);opacity:1}}@keyframes ldDome{0%,15.4%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}34.6%,100%{transform:scaleY(1);opacity:1}}@keyframes ldBar{0%,26.9%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}42.3%,100%{transform:scaleX(1);opacity:1}}@keyframes ldBolt{0%,40.4%{transform:translateY(-34px) scale(1.5);opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.5)}48.8%,100%{transform:translateY(0) scale(1);opacity:1}}@keyframes ldRing{0%,48.8%{transform:scale(.4);opacity:.9;animation-timing-function:ease-out}68%,100%{transform:scale(7);opacity:0}}</style>
+<script>window.addEventListener('error',function(e){ var b=document.getElementById('boot'); if(!b) return; document.getElementById('bootMsg').textContent='Thunder Dome could not start: '+(e.message||'unknown error'); document.getElementById('bootMsg').style.color='#ffb4ad'; var mk=b.querySelector('.mk'); if(mk) mk.classList.remove('ld'); });</script>
 </div>
 <style>
 #app{display:grid;grid-template-rows:46px auto minmax(0,1fr);height:100vh}
@@ -107,8 +109,9 @@ button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!im
   <input id="ptitle" class="ptitle" dir="auto">
   <span class="status" id="status"></span>
   <div class="sp"></div>
-  <div class="fwrap" hidden><button class="btn" id="bHelp" aria-haspopup="menu" aria-expanded="false" aria-label="Help">?</button><div id="hmenu" class="fmenu hm" role="menu" hidden><div class="fmh" style="padding:8px 10px 6px">Thunder Dome 1.0.0 alpha</div><button type="button" data-ha="tour"><span>Take the tour</span><kbd></kbd></button><button type="button" data-ha="keys"><span>Keyboard shortcuts</span><kbd>?</kbd></button><button type="button" data-ha="start"><span>Start screen</span><kbd></kbd></button></div></div>
+  <div class="fwrap" hidden><button class="btn" id="bHelp" aria-haspopup="menu" aria-expanded="false" aria-label="Help">?</button><div id="hmenu" class="fmenu hm" role="menu" hidden><div class="fmh" style="padding:8px 10px 6px">Thunder Dome 1.1.0 alpha</div><button type="button" data-ha="tour"><span>Take the tour</span><kbd></kbd></button><button type="button" data-ha="keys"><span>Keyboard shortcuts</span><kbd>?</kbd></button><button type="button" data-ha="start"><span>Start screen</span><kbd></kbd></button></div></div>
   <button class="btn" id="bInstall" hidden></button>
+  <button class="btn ib" id="bNews" type="button" aria-label="What's new" title="What's new"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.2 8.5 5.5 12.8 7 8.5 8.5 7 12.8 5.5 8.5 1.2 7 5.5 5.5Z" fill="currentColor"/><path d="M12.6 10.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z" fill="currentColor"/></svg></button>
   <button class="btn" id="bExport" data-i18n="b_export"></button>
   <button class="btn pri" id="bPlay"></button>
 </header>
@@ -293,7 +296,7 @@ button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!im
 
 <div id="welcome" class="wl" hidden role="dialog" aria-modal="true" aria-labelledby="wlT"><div class="wlc">
   <aside class="wla">
-    <div class="wlbrand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><mask id="tdcut2"><rect width="32" height="32" fill="#fff"/><path d="M19.6 8 11 19.4h5.3L13 30l9-12.6h-5.4L20.4 8z" fill="#000"/></mask></defs><path d="M2.5 26a13.5 13.5 0 0 1 27 0z" fill="currentColor" mask="url(#tdcut2)"/><rect x="2.5" y="27.6" width="27" height="1.8" rx=".9" fill="currentColor" mask="url(#tdcut2)"/></svg><b>Thunder Dome</b></div>
+    <div class="wlbrand"><svg class="mk" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect class="sq" x="2" y="2" width="60" height="60" rx="15" fill="#2E4CF0"/><path class="dome" d="M13 37A19 19 0 0 1 51 37Z" fill="#fff"/><rect class="bar" x="13" y="41" width="38" height="3.4" rx="1.7" fill="#fff"/><path class="bolt" d="M37 15L26 31H32.5L29 42L41 26H34.5Z" fill="#2E4CF0" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/></svg><b>Thunder Dome</b></div>
     <button type="button" class="wlbtn" id="wlCont" hidden></button>
     <button type="button" class="wlbtn" id="wlOpen">Open project…</button>
     <button type="button" class="wlbtn" id="wlStory">Import course (.story or .zip)…</button>
@@ -327,6 +330,10 @@ button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!im
 <div id="msg" class="fd" hidden role="alertdialog" aria-modal="true" aria-labelledby="msgT"><div class="fdc ask">
   <div class="askh"><span class="aski bad" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.6"/><path d="M10 6v4.6M10 13.6v.1"/></svg></span><h2 id="msgT"></h2></div><p class="note" id="msgN" style="white-space:pre-wrap;word-break:break-word"></p>
   <div class="fdb"><span class="sp"></span><button type="button" class="btn pri" id="msgOk">OK</button></div>
+</div></div>
+<div id="news" class="fd" hidden role="dialog" aria-modal="true" aria-labelledby="newsT"><div class="fdc nwc">
+  <div class="askh"><svg class="nwmk" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2E4CF0"/><path d="M13 37A19 19 0 0 1 51 37Z" fill="#fff"/><rect x="13" y="41" width="38" height="3.4" rx="1.7" fill="#fff"/><path d="M37 15L26 31H32.5L29 42L41 26H34.5Z" fill="#2E4CF0" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/></svg><h2 id="newsT">What's new</h2></div><div class="nwb" id="newsB" tabindex="0"></div>
+  <div class="fdb"><span class="sp"></span><button type="button" class="btn pri" id="newsOk">Got it</button></div>
 </div></div>
 <div id="irep" class="fd" hidden role="dialog" aria-modal="true" aria-labelledby="irepT"><div class="fdc">
   <div class="askh"><span class="aski okk" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><h2 id="irepT"></h2></div><p class="note" id="irepS"></p><pre id="irepN" class="irep" dir="auto"></pre>
@@ -2492,6 +2499,46 @@ async function fdShow(mode,suggest){
 }
 function askSave(quit){ return new Promise(r=>{ const nm=FILE?FILE.name:'Untitled'+EXT; $('#askT').textContent=quit?'Save before you quit?':'Save changes to '+nm+'?'; $('#askN').textContent=quit?nm+' has changes you haven\'t saved. If you quit without saving, they\'re lost.':'If you don\'t save, your changes since the last save are lost.'; $('#askNo').textContent=quit?'Quit without saving':'Don\'t save'; $('#askSave').textContent=quit?'Save and quit':'Save'; $('#ask').hidden=false; ASK=r; setTimeout(()=>$('#askSave').focus(),30); }); }
 let ASK=null; function askClose(v){ $('#ask').hidden=true; const r=ASK; ASK=null; if(r) r(v); }
+const APPVER='1.1.0 alpha';
+const NEWS=[
+ {v:'1.1.0 alpha',d:'December 2026',g:[
+  ['Import courses',[
+   'Import a published course as a .zip. Slides, layers, triggers, conditions, variables, text entry, video and pictures come over.',
+   'Shapes, fills, outlines, hover looks and entrance timing are kept, and the course keeps its own stage size.',
+   'Submit, Next and Previous buttons from the old player become buttons on the slide.',
+   'After every import, a report shows what came over on each slide and what needs a look. You can copy it.']],
+  ['Progress and SCORM',[
+   'Learners who leave in the middle pick up where they stopped: slide, variables and what they have seen.',
+   'Session time, location and suspend are sent to the LMS in SCORM 1.2 and 2004. A finished course stays finished.',
+   'Optional save slots, like in a game, for courses that run outside an LMS: autosave plus 3 slots and a Saves button.',
+   'New Progress settings: when to offer to resume, whether to use save slots, and where the Saves button sits.']],
+  ['Triggers',[
+   'Conditions: run a trigger only if variables match. All of them, or any of them.',
+   'New events: pointer moves over, and pointer moves off.',
+   'New actions: Enable and Disable an object. Objects can start disabled.',
+   'Set variable can now add, subtract, multiply, divide, flip true and false, and copy from another variable.']],
+  ['Slides',[
+   'New object: Text entry. What the learner types is stored in a variable.',
+   'Fill and text color on hover for buttons, texts and shapes.',
+   'Shrink text to fit, for text that is too long for its box.']],
+  ['3D',[
+   'New triggers for picking up and throwing: picked up, thrown, put down, landed, hit by a thrown object, stood up.',
+   'New actions: put an object in the player\'s hand, drop it, reset an object, move the player, freeze and unfreeze.',
+   'One throw aim for every camera: a dotted arc to the landing spot that turns green over a target.',
+   '"Click to play" and the crosshair are now optional.',
+   'Look up and down with Q and Z, or Page Up and Page Down. Name tags fade when you get close.']],
+  ['Studio',[
+   'New app icon, file icon and logo animations.',
+   'The window buttons no longer cover the file name, at any window size.',
+   'Messages in a course no longer cover panels on screen, and the help line hides during dialogs.',
+   'This list, which you can open again from the button next to Publish.']]]},
+ {v:'1.0.0 alpha',d:'November 2026',g:[
+  ['First release',[
+   'Slides with motion, 3D scenes you walk with WASD, a node map of the course, and HTML5 and SCORM export.',
+   'English interface, with full right-to-left support for Hebrew courses.']]]}
+];
+function openNews(){ const b=$('#newsB'); b.innerHTML=NEWS.map(r=>`<div class="nwv"><b>${esc(r.v)}</b><span>${esc(r.d)}</span></div>`+r.g.map(([h,l])=>`<h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')).join(''); b.scrollTop=0; $('#newsT').textContent="What's new in "+APPVER; $('#news').hidden=false; setTimeout(()=>$('#newsOk').focus(),30); }
+function closeNews(){ $('#news').hidden=true; try{ localStorage.setItem('td.news',APPVER); }catch(e){} }
 function showReport(title,sum,text){ $('#irepT').textContent=title; $('#irepS').textContent=sum||''; $('#irepN').textContent=text||''; $('#irep').hidden=false; setTimeout(()=>$('#irepOk').focus(),30); }
 function showMsg(title,text){ $('#msgT').textContent=title; $('#msgN').textContent=text||''; $('#msg').hidden=false; setTimeout(()=>$('#msgOk').focus(),30); }
 async function guard(quit){ if(!dirty) return true; const a=await askSave(quit); if(a==='cancel') return false; if(a==='save') return await doSave(false); return true; }
@@ -2538,13 +2585,13 @@ function downloadText(name,text){
 $('#fJson').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; f.text().then(x=>loadText(x,{name:f.name})); });
 
 /* File menu */
-const fileActs={ new:once(()=>fileNew(false)), sample:once(()=>fileNew(true)), open:once(fileOpen), save:once(()=>doSave(false)), saveas:once(()=>doSave(true)), export:()=>{ exMsg(''); $('#ex').hidden=false; }, story:()=>$('#fStory').click(), tour:()=>startTour(), keys:()=>showKeys() };
+const fileActs={ news:()=>openNews(), new:once(()=>fileNew(false)), sample:once(()=>fileNew(true)), open:once(fileOpen), save:once(()=>doSave(false)), saveas:once(()=>doSave(true)), export:()=>{ exMsg(''); $('#ex').hidden=false; }, story:()=>$('#fStory').click(), tour:()=>startTour(), keys:()=>showKeys() };
 function renderFileMenu(){
   const row=(a,label,key)=>`<button type="button" role="menuitem" data-fa="${a}"><span>${label}</span><kbd>${key||''}</kbd></button>`;
   const rec=(DESK&&DESK.fs)?getRecent():[];
   $('#fmenu').innerHTML=row('new','New project',KS('N'))+row('sample','New from sample')+row('open','Open…',KS('O'))+row('story','Import course (.story or .zip)…')
     +(rec.length?'<div class="fmh">Recent</div>'+rec.map((p,i)=>`<button type="button" role="menuitem" data-rec="${i}" title="${esc(p)}"><span dir="auto">${esc(baseName(p))}</span><kbd></kbd></button>`).join(''):'')
-    +'<hr>'+row('save','Save',KS('S'))+row('saveas','Save as…',KS('S',true))+'<hr>'+row('export','Export course…')+'<hr>'+row('tour','Take the tour')+row('keys','Keyboard shortcuts','?')+'<div class="fmh" style="padding:6px 10px 4px">Thunder Dome 1.0.0 alpha</div>';
+    +'<hr>'+row('save','Save',KS('S'))+row('saveas','Save as…',KS('S',true))+'<hr>'+row('export','Export course…')+'<hr>'+row('news',"What's new")+row('tour','Take the tour')+row('keys','Keyboard shortcuts','?')+'<div class="fmh" style="padding:6px 10px 4px">Thunder Dome 1.1.0 alpha</div>';
 }
 function fmenuOpen(on){ const m=$('#fmenu'); if(on) renderFileMenu(); m.hidden=!on; $('#bFile').setAttribute('aria-expanded',on?'true':'false'); }
 $('#bFile').addEventListener('click',e=>{ e.stopPropagation(); fmenuOpen($('#fmenu').hidden); });
@@ -2557,6 +2604,7 @@ $('#fdName').addEventListener('input',()=>{ FD.confirm=null; fdOkLabel(); });
 $('#fdlg').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape') fdClose(null); else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){ e.preventDefault(); fdOk(); } });
 $('#ask').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape') askClose('cancel'); });
 $('#msgOk').addEventListener('click',()=>{ $('#msg').hidden=true; });
+$('#bNews').addEventListener('click',openNews); $('#newsOk').addEventListener('click',closeNews); $('#news').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape'){ e.preventDefault(); closeNews(); } });
 let irepAfter=null; const irepClose=()=>{ $('#irep').hidden=true; const f=irepAfter; irepAfter=null; if(f) setTimeout(f,120); };
 $('#irepOk').addEventListener('click',irepClose); $('#irep').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape'){ e.preventDefault(); irepClose(); } });
 $('#irepCopy').addEventListener('click',()=>{ const t=$('#irepS').textContent+'\n\n'+$('#irepN').textContent; try{ navigator.clipboard.writeText(t).then(()=>status('Report copied'),()=>status('Could not copy the report')); }catch(e){ status('Could not copy the report'); } }); $('#msg').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape'||e.key==='Enter'){ e.preventDefault(); $('#msg').hidden=true; } });
@@ -2573,9 +2621,9 @@ document.addEventListener('keydown',e=>{
 
 /* desktop app: menu bar and icon */
 function drawAppIcon(){ const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
-  x.fillStyle='#2e4cf0'; x.beginPath(); x.roundRect(0,0,256,256,56); x.fill(); x.save(); x.translate(32,26); x.scale(6,6);
-  x.fillStyle='#fff'; x.fill(new Path2D('M2.5 26a13.5 13.5 0 0 1 27 0z')); x.fill(new Path2D('M2.5 28.5a.9.9 0 0 1 .9-.9h25.2a.9.9 0 0 1 0 1.8H3.4a.9.9 0 0 1-.9-.9z'));
-  x.fillStyle='#2e4cf0'; x.fill(new Path2D('M19.6 8 11 19.4h5.3L13 30l9-12.6h-5.4L20.4 8z')); x.restore(); return c.toDataURL('image/png'); }
+  x.scale(4,4); x.fillStyle='#2e4cf0'; x.beginPath(); x.roundRect(2,2,60,60,15); x.fill();
+  x.fillStyle='#fff'; x.fill(new Path2D('M13 37A19 19 0 0 1 51 37Z')); x.beginPath(); x.roundRect(13,41,38,3.4,1.7); x.fill();
+  const b=new Path2D('M37 15L26 31H32.5L29 42L41 26H34.5Z'); x.lineJoin='round'; x.lineWidth=4; x.strokeStyle='#fff'; x.stroke(b); x.fillStyle='#2e4cf0'; x.fill(b); return c.toDataURL('image/png'); }
 function deskReady(d){
   if(!d||!d.fs) return;
   d.app&&d.app.dock&&d.app.dock.setIcon(drawAppIcon()).catch(()=>{});
@@ -2978,6 +3026,7 @@ if(window.tdNative&&window.tdNative.onCloseRequest) window.tdNative.onCloseReque
 if(window.tdNative&&window.tdNative.onAppError) window.tdNative.onAppError(m=>showMsg('Something went wrong',m+'\n\nYour project is still open. Save it now, then restart Thunder Dome. Details are in error.log.'));
 if(window.tdNative&&window.tdNative.onOpenPath) window.tdNative.onOpenPath(async p=>{ const w=!$('#welcome').hidden; if(!w&&!await guard()) return; await openPath(p); if(w&&FILE&&FILE.path===p){ $('#welcome').hidden=true; maybeTour(); } });
 applyStatic(); renderAll(); fileInfo(); wlShow(true);
+{ let seen=null; try{ seen=localStorage.getItem('td.news'); }catch(e){} if(seen!==APPVER) setTimeout(openNews,700); }
 { const bt=document.getElementById('boot'); if(bt){ if(bt.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ const an=bt.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-out'}); an.onfinish=()=>bt.remove(); } else bt.remove(); } }
 }
 </script>
