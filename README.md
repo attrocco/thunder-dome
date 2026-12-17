@@ -1,7 +1,5 @@
 # Thunder Dome
 
-Next button who?
-
 Thunder Dome is a free, open source studio for courses that play like games. Build slides with real motion. Drop learners into 3D worlds where they can walk around, grab things and throw them. Then ship it all to your LMS.
 
 **Version 1.1.0 alpha, Windows 10 and 11.** Rough edges included.
