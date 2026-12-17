@@ -2,7 +2,7 @@
 
 Thunder Dome is a free, open source studio for courses that play like games. Build slides with real motion. Drop learners into 3D worlds where they can walk around, grab things and throw them. Then ship it all to your LMS.
 
-**Version 1.1.0 alpha, Windows 10 and 11.** Rough edges included.
+**Version 1.2.0 alpha, Windows 10 and 11.** Rough edges included.
 
 [Download the latest release](../../releases/latest) · [What's new](CHANGELOG.md)
 
@@ -23,6 +23,7 @@ Thunder Dome is a free, open source studio for courses that play like games. Bui
 | --- | --- |
 | `studio/` | The whole editor and player in one file, `index.html`, plus the built-in 3D models. Open it in a browser to run the studio without installing anything. |
 | `desktop/` | The Electron app: window, splash screen, file system access, menus and the Windows installer script. |
+| `desktop/src/mcp/` | A local MCP server that lets an AI client build and edit .tdome courses. See its README. |
 
 ## Run from source
 

@@ -2,6 +2,32 @@
 
 What changed in each version of Thunder Dome.
 
+## 1.2.0 alpha (December 2026)
+
+### Drawing and shapes
+
+- Edit Mode, like editing shapes in Blender. Select a pen shape, box, cylinder, sphere, cone or pyramid and press Tab. Pick vertices, edges or faces (1, 2, 3), click or drag a box to select, and use G, R and S to move, rotate and scale with X, Y or Z axis locks, typed numbers and Ctrl snapping. E extrudes, X deletes, W subdivides, M merges, F fills a face and Alt+N flips normals.
+- The pen works in the 3D view: draw on the floor in perspective, give every point its own height, and edit points right on the shape.
+- A Curvature pen without handles for the 2D workspace, a vector panel with numeric X/Y for every point, and live point editing with no separate window.
+- Transform frames with resize and rotate handles in 2D and 3D, plus height, width and depth for any object. Worlds can be rectangular.
+- Top, Front and Right views with an XYZ gizmo, levels for several storeys, and real outlines in the 2D grid.
+
+### Characters and controls
+
+- All 20 characters remade as realistic people, with facial expressions, mouth movement while speaking, new boots and hair, and a looser walk. Characters turn toward the direction they walk.
+- Smoother mouse look that works without clicking, a pause menu with controls, and controller support for 3D scenes and menus.
+- Objects can have several interactions that stack, including knock over. Lifts carry the player, and motion presets cover moves, turns and doors.
+- Real physics for objects: they roll, tumble, stack and slide, with weight and friction.
+
+### Interface
+
+- A neutral dark grey theme with PANTONE 3517 C red (#BA0020), in the app, the splash screen and the installer.
+- A paged What's new window, scenes shown as soft boxes in the node map, mouse wheel zoom toward the cursor, a bigger sample project, and a new .tdome file icon.
+
+### Agents
+
+- A local MCP server (`desktop/src/mcp`) lets an AI client such as Claude Desktop or Claude Code build and edit .tdome projects. It runs on your machine and needs no hosted server.
+
 ## 1.1.0 alpha (December 2026)
 
 ### Import courses

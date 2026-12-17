@@ -18,7 +18,7 @@ function finishSplash() { if (readyShown) return; readyShown = true; clearTimeou
 let splashT0 = Date.now();
 function createSplash() {
   splashT0 = Date.now();
-  splash = new BrowserWindow({ width: 520, height: 320, frame: false, resizable: false, maximizable: false, fullscreenable: false, center: true, show: true, backgroundColor: '#12161d', title: 'Thunder Dome', icon: path.join(__dirname, 'icon.png'), webPreferences: { sandbox: true, contextIsolation: true } });
+  splash = new BrowserWindow({ width: 520, height: 320, frame: false, resizable: false, maximizable: false, fullscreenable: false, center: true, show: true, backgroundColor: '#181717', title: 'Thunder Dome', icon: path.join(__dirname, 'icon.png'), webPreferences: { sandbox: true, contextIsolation: true } });
   splash.loadFile(path.join(__dirname, 'splash.html'), { query: { v: app.getVersion() } });
   splash.webContents.once('did-finish-load', () => splashStatus('Starting', 10));
   splash.webContents.on('will-navigate', (e, url) => { e.preventDefault();
@@ -37,9 +37,9 @@ app.on('open-file', (e, f) => { e.preventDefault(); if (win && win.webContents &
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1440, height: 900, minWidth: 1000, minHeight: 640, title: 'Thunder Dome', backgroundColor: '#12161d', show: false,
+    width: 1440, height: 900, minWidth: 1000, minHeight: 640, title: 'Thunder Dome', backgroundColor: '#181717', show: false,
     icon: path.join(__dirname, 'icon.png'),
-    ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 14, y: 15 } } : { titleBarStyle: 'hidden', titleBarOverlay: { color: '#1a1f28', symbolColor: '#e6e9ef', height: 46 } }),
+    ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 14, y: 15 } } : { titleBarStyle: 'hidden', titleBarOverlay: { color: '#222020', symbolColor: '#ececec', height: 46 } }),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: false, spellcheck: true }
   });
   win.webContents.on('did-start-loading', () => splashStatus('Loading the studio', 30));

@@ -5,16 +5,16 @@
 <title>Thunder Dome</title>
 <link rel="stylesheet" href="app/fonts/fonts.css">
 <style>
-html,body{margin:0;height:100%;background:#12161d;color:#e6e9ef;font-family:Poppins,Rubik,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-app-region:drag}
+html,body{margin:0;height:100%;background:#181717;color:#ececec;font-family:Poppins,Rubik,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-app-region:drag}
 .wrap{position:relative;height:100%;box-sizing:border-box;padding:40px 44px 34px;display:flex;flex-direction:column}
-.glow{position:absolute;inset:-40% -20% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(46,76,240,.32),rgba(46,76,240,0));pointer-events:none}
+.glow{position:absolute;inset:-40% -20% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(186,0,32,.32),rgba(186,0,32,0));pointer-events:none}
 .mk{display:block;overflow:visible}.mk .sq,.mk .bar,.mk .ring,.mk .bolt{transform-box:fill-box;transform-origin:50% 50%}.mk .dome{transform-box:fill-box;transform-origin:50% 100%}.mk .bolt{transform-origin:50% 0}
 .lock{display:flex;align-items:center;font-size:32px;line-height:1}
 .lock .mk{width:2.0909em;height:2.0909em;flex:none}
 h1{margin:0;overflow:hidden;white-space:nowrap;font-size:1em;font-weight:800;letter-spacing:-.01em;line-height:1;padding:.12em 0;margin-left:.5454em}
 h1 span{display:inline-block}
-.fl{position:absolute;inset:0;background:#2E4CF0;opacity:0;pointer-events:none}
-.ver{margin-top:14px;font-size:12.5px;color:#8c96a6;animation:in .6s cubic-bezier(.16,1,.3,1) 2.2s both}
+.fl{position:absolute;inset:0;background:#ba0020;opacity:0;pointer-events:none}
+.ver{margin-top:14px;font-size:12.5px;color:#a8a3a3;animation:in .6s cubic-bezier(.16,1,.3,1) 2.2s both}
 .mk .sq{animation:miSq .65s cubic-bezier(.3,1.5,.5,1) both}
 .mk .dome{animation:miDome .5s cubic-bezier(.2,.8,.3,1) .4s both}
 .mk .bar{animation:miBar .4s cubic-bezier(.2,.8,.3,1) .7s both}
@@ -34,14 +34,14 @@ h1 span{animation:miLetter .5s cubic-bezier(.2,.9,.3,1) both;animation-delay:cal
 @keyframes miLetter{0%{transform:translateY(.7em);opacity:0}100%{transform:translateY(0);opacity:1}}
 @keyframes miWm{from{max-width:0;margin-left:0}to{max-width:460px;margin-left:.5454em}}
 .sp{flex:1}
-.status{font-size:13px;color:#aab3c2;margin-bottom:10px;min-height:19px}
-.bar{height:4px;border-radius:4px;background:#232a35;overflow:hidden;position:relative}
-.bar i{position:absolute;top:0;bottom:0;left:0;width:0;background:#2e4cf0;border-radius:4px;transition:width .5s cubic-bezier(.16,1,.3,1)}
-.bar b{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,rgba(112,136,255,0),rgba(112,136,255,.85),rgba(112,136,255,0));animation:sweep 1.3s ease-in-out infinite}
+.status{font-size:13px;color:#b4b0b0;margin-bottom:10px;min-height:19px}
+.bar{height:4px;border-radius:4px;background:#2d2b2b;overflow:hidden;position:relative}
+.bar i{position:absolute;top:0;bottom:0;left:0;width:0;background:#ba0020;border-radius:4px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bar b{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,rgba(232,68,95,0),rgba(232,68,95,.85),rgba(232,68,95,0));animation:sweep 1.3s ease-in-out infinite}
 .err{display:none;font-size:13px;line-height:1.5;color:#ffb4ad;margin-bottom:12px;white-space:pre-wrap;max-height:84px;overflow:auto;-webkit-app-region:no-drag}
 .acts{display:none;gap:8px;-webkit-app-region:no-drag}
-.acts a{font-size:13px;color:#e6e9ef;text-decoration:none;padding:7px 14px;border-radius:7px;background:#232a35;border:1px solid #2c3441}
-.acts a.pri{background:#2e4cf0;border-color:#2e4cf0;color:#fff}
+.acts a{font-size:13px;color:#ececec;text-decoration:none;padding:7px 14px;border-radius:7px;background:#2d2b2b;border:1px solid #383535}
+.acts a.pri{background:#ba0020;border-color:#ba0020;color:#fff}
 .failed .bar{display:none}.failed .err{display:block}.failed .acts{display:flex}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes sweep{from{left:-30%}to{left:100%}}
@@ -53,7 +53,7 @@ h1 span{animation:miLetter .5s cubic-bezier(.2,.9,.3,1) both;animation-delay:cal
 <div class="wrap" id="wrap">
 <div class="glow"></div>
 <div class="fl"></div>
-<div class="lock"><svg class="mk" width="68" height="68" viewBox="0 0 64 64" aria-hidden="true"><rect class="sq" x="2" y="2" width="60" height="60" rx="15" fill="#2E4CF0"/><path class="dome" d="M13 37A19 19 0 0 1 51 37Z" fill="#fff"/><rect class="bar" x="13" y="41" width="38" height="3.4" rx="1.7" fill="#fff"/><circle class="ring" cx="33" cy="28" r="6" fill="none" stroke="#fff" stroke-width="2" opacity="0"/><path class="bolt" d="M37 15L26 31H32.5L29 42L41 26H34.5Z" fill="#2E4CF0" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/></svg><h1 aria-label="Thunder Dome"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">u</span><span style="--i:3">n</span><span style="--i:4">d</span><span style="--i:5">e</span><span style="--i:6">r</span><span style="--i:7">&nbsp;</span><span style="--i:8">D</span><span style="--i:9">o</span><span style="--i:10">m</span><span style="--i:11">e</span></h1></div>
+<div class="lock"><svg class="mk" width="68" height="68" viewBox="0 0 64 64" aria-hidden="true"><rect class="sq" x="2" y="2" width="60" height="60" rx="15" fill="#ba0020"/><path class="dome" d="M13 37A19 19 0 0 1 51 37Z" fill="#fff"/><rect class="bar" x="13" y="41" width="38" height="3.4" rx="1.7" fill="#fff"/><circle class="ring" cx="33" cy="28" r="6" fill="none" stroke="#fff" stroke-width="2" opacity="0"/><path class="bolt" d="M37 15L26 31H32.5L29 42L41 26H34.5Z" fill="#ba0020" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/></svg><h1 aria-label="Thunder Dome"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">u</span><span style="--i:3">n</span><span style="--i:4">d</span><span style="--i:5">e</span><span style="--i:6">r</span><span style="--i:7">&nbsp;</span><span style="--i:8">D</span><span style="--i:9">o</span><span style="--i:10">m</span><span style="--i:11">e</span></h1></div>
 <div class="ver" id="ver"></div>
 <div class="sp"></div>
 <div class="err" id="err"></div>
